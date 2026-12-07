@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- トップページ -->
+  <url>
+    <loc>https://wisf731-f.github.io/portfolio.io/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 制作実績 01: ASTER ROASTERY -->
+  <url>
+    <loc>https://wisf731-f.github.io/portfolio.io/works/aster-roastery/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 制作実績 02: ECHOES -->
+  <url>
+    <loc>https://wisf731-f.github.io/portfolio.io/works/echoes-case-study/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 制作実績 03: Felica Donut & Salad -->
+  <url>
+    <loc>https://wisf731-f.github.io/portfolio.io/works/felica-donut/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 制作実績 04: RESONANCE -->
+  <url>
+    <loc>https://wisf731-f.github.io/portfolio.io/works/resonance/index.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.7</priority>
+  </url>
+</urlset>
