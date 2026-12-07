@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#111719" name="theme-color" />
+    <meta
+      content="架空の音楽イベントECHOES。モバイルファーストのイベントガイドのデザインスタディ。"
+      name="description"
+    />
+    <title>ECHOES — Independent Live Event / Design Study</title>
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">本文へスキップ</a>
+    <div class="ambient-stage" aria-hidden="true">
+      <video
+        class="ambient-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="assets/live-poster.jpg"
+        tabindex="-1"
+      >
+        <source src="assets/live-loop.webm" type="video/webm" />
+      </video>
+    </div>
+    <div class="layout">
+      <aside aria-label="イベントのブランドビジュアル" class="brand-panel">
+        <div class="brand-sticky">
+          <video
+            class="brand-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            poster="assets/live-poster.jpg"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <source src="assets/live-loop.webm" type="video/webm" />
+          </video>
+          <div class="brand-top">
+            <span class="eyebrow">ONE DAY / SIX ACTS / ONE STAGE</span>
+          </div>
+          <div class="brand-main">
+            <span class="eyebrow" style="color: #d8b58e"
+              >INDEPENDENT LIVE EVENT</span
+            >
+            <h1>ECHOES<span style="color: #d8b58e">.</span></h1>
+            <p>音が交差する、一夜。</p>
+            <div class="brand-facts">
+              <span>2026.11.21 SAT</span><span>OPEN 15:00</span
+              ><span>TOKYO / ECHOES ROOM</span>
+            </div>
+          </div>
+          <div class="brand-bottom">
+            <small>ECHOES / DESIGN STUDY モバイルファーストUI</small>
+          </div>
+        </div>
+      </aside>
+      <main class="content" id="top">
+        <h1 class="site-heading">ECHOES — 音楽イベントガイド</h1>
+        <section aria-labelledby="hero-title" class="mobile-hero">
+          <div class="mobile-heading">
+            <b>ECHOES<span style="color: #d8b58e">.</span></b
+            ><span>EVENT GUIDE / 2026</span>
+          </div>
+          <div
+            aria-label="ライブハウスのステージと観客を描いたイベントビジュアル"
+            class="hero-art"
+            role="img"
+          >
+            <div class="hero-art-inner">
+              <strong>ECHOES.</strong
+              ><span>INDEPENDENT MUSIC EVENT / 2026</span>
+            </div>
+          </div>
+          <div class="hero-text">
+            <p class="eyebrow" style="color: #c6ed7a; margin: 0">
+              ONE DAY MUSIC EVENT
+            </p>
+            <h2 id="hero-title">音が交差する、一夜。</h2>
+            <p>ジャンルを越えて、6組のバンドが集うライブイベント。</p>
+            <div class="pills">
+              <span>11.21 SAT</span><span>OPEN 15:00</span
+              ><span>東京・下北沢</span>
+            </div>
+            <a class="action" href="#timetable">当日のタイムテーブルを見る</a>
+          </div>
+        </section>
+        <section class="wrap" id="about">
+          <p class="section-kicker">01 / ABOUT</p>
+          <h2 class="section-title">ここでしか<br />重ならない音。</h2>
+          <p class="section-lead">
+            ECHOESは、異なる個性を持つアーティストが一つのステージをつなぐ音楽イベント。
+          </p>
+          <div class="info-row">
+            <strong>DATE</strong><span>2026年11月21日（土）</span>
+          </div>
+          <div class="info-row">
+            <strong>FORMAT</strong><span>1会場・1ステージ・6組出演</span>
+          </div>
+          <div class="info-row">
+            <strong>VENUE</strong><span>ECHOES ROOM</span>
+          </div>
+        </section>
+        <section class="wrap" id="lineup">
+          <p class="section-kicker">02 / LINEUP</p>
+          <h2 class="section-title">出演アーティスト</h2>
+          <p class="section-lead">
+            気になるバンドをタップして詳細を見る。出演時間からタイムテーブルへも移動できます。
+          </p>
+          <div class="lineup">
+            <article
+              class="artist"
+              data-artist="halo-static"
+              id="artist-halo-static"
+              tabindex="-1"
+            >
+              <div
+                aria-label="出演アーティストのイメージビジュアル"
+                class="photo"
+                style="--artist-image: url('assets/artist-01.webp')"
+              >
+                <span>01</span>
+              </div>
+              <div class="artist-body">
+                <strong>HALO STATIC</strong><span>ALTERNATIVE ROCK</span>
+              </div>
+              <details>
+                <summary>MORE</summary>
+                <div class="artist-more-content">
+                  <p>
+                    鋭いギターと息づかいの残る歌声が交差する4人組。静かな導入から一気にノイズが広がる、緩急のあるオルタナティブロック。
+                  </p>
+                  <span class="artist-time">出演時間 15:30 – 16:00</span
+                  ><a class="artist-time-link" href="#slot-halo-static"
+                    >タイムテーブルで確認する</a
+                  >
+                </div>
+              </details>
+            </article>
+            <article
+              class="artist"
+              data-artist="blue-nova"
+              id="artist-blue-nova"
+              tabindex="-1"
+            >
+              <div
+                aria-label="出演アーティストのイメージビジュアル"
+                class="photo"
+                style="--artist-image: url('assets/artist-02.webp')"
+              >
+                <span>02</span>
+              </div>
+              <div class="artist-body">
+                <strong>BLUE NOVA</strong><span>INDIE POP</span>
+              </div>
+              <details>
+                <summary>MORE</summary>
+                <div class="artist-more-content">
+                  <p>
+                    透明なシンセと軽快なビートに、切ないメロディーが重なる。夜の街を歩くような浮遊感と、身近な感情をすくう歌詞が魅力。
+                  </p>
+                  <span class="artist-time">出演時間 16:15 – 16:45</span
+                  ><a class="artist-time-link" href="#slot-blue-nova"
+                    >タイムテーブルで確認する</a
+                  >
+                </div>
+              </details>
+            </article>
+            <article
+              class="artist"
+              data-artist="worn-tape"
+              id="artist-worn-tape"
+              tabindex="-1"
+            >
+              <div
+                aria-label="出演アーティストのイメージビジュアル"
+                class="photo"
+                style="--artist-image: url('assets/artist-03.webp')"
+              >
+                <span>03</span>
+              </div>
+              <div class="artist-body">
+                <strong>WORN TAPE</strong><span>POST ROCK</span>
+              </div>
+              <details>
+                <summary>MORE</summary>
+                <div class="artist-more-content">
+                  <p>
+                    反復するギターを少しずつ重ね、静寂から大きなうねりへと変えていく。言葉に頼らず音の距離感と余韻で情景を描くポストロック。
+                  </p>
+                  <span class="artist-time">出演時間 17:00 – 17:30</span
+                  ><a class="artist-time-link" href="#slot-worn-tape"
+                    >タイムテーブルで確認する</a
+                  >
+                </div>
+              </details>
+            </article>
+            <article
+              class="artist"
+              data-artist="monochrome"
+              id="artist-monochrome"
+              tabindex="-1"
+            >
+              <div
+                aria-label="出演アーティストのイメージビジュアル"
+                class="photo"
+                style="--artist-image: url('assets/artist-04.webp')"
+              >
+                <span>04</span>
+              </div>
+              <div class="artist-body">
+                <strong>MONOCHROME</strong><span>SHOEGAZE</span>
+              </div>
+              <details>
+                <summary>MORE</summary>
+                <div class="artist-more-content">
+                  <p>
+                    残響が折り重なるギターと、遠くから聞こえるような歌声。ノイズの奥にメロディーが浮かび上がる、没入感のあるシューゲイズ。
+                  </p>
+                  <span class="artist-time">出演時間 18:00 – 18:30</span
+                  ><a class="artist-time-link" href="#slot-monochrome"
+                    >タイムテーブルで確認する</a
+                  >
+                </div>
+              </details>
+            </article>
+            <article
+              class="artist"
+              data-artist="the-low-tide"
+              id="artist-the-low-tide"
+              tabindex="-1"
+            >
+              <div
+                aria-label="出演アーティストのイメージビジュアル"
+                class="photo"
+                style="--artist-image: url('assets/artist-05.webp')"
+              >
+                <span>05</span>
+              </div>
+              <div class="artist-body">
+                <strong>THE LOW TIDE</strong><span>GARAGE ROCK</span>
+              </div>
+              <details>
+                <summary>MORE</summary>
+                <div class="artist-more-content">
+                  <p>
+                    ざらついたギターリフと一直線のビートでフロアを揺らす。飾らない言葉と勢いのある演奏で駆け抜けるガレージロック。
+                  </p>
+                  <span class="artist-time">出演時間 18:45 – 19:15</span
+                  ><a class="artist-time-link" href="#slot-the-low-tide"
+                    >タイムテーブルで確認する</a
+                  >
+                </div>
+              </details>
+            </article>
+            <article
+              class="artist"
+              data-artist="afterglow"
+              id="artist-afterglow"
+              tabindex="-1"
+            >
+              <div
+                aria-label="出演アーティストのイメージビジュアル"
+                class="photo"
+                style="--artist-image: url('assets/artist-06.webp')"
+              >
+                <span>06</span>
+              </div>
+              <div class="artist-body">
+                <strong>AFTERGLOW</strong><span>EMO / ROCK</span>
+              </div>
+              <details>
+                <summary>MORE</summary>
+                <div class="artist-more-content">
+                  <p>
+                    感情的な歌声と広がりのあるギターが響き合う。繊細な導入から一気に解き放たれるサビまで、強い余韻を残すロック。
+                  </p>
+                  <span class="artist-time">出演時間 19:30 – 20:00</span
+                  ><a class="artist-time-link" href="#slot-afterglow"
+                    >タイムテーブルで確認する</a
+                  >
+                </div>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="wrap" id="timetable">
+          <p class="section-kicker">03 / TIME TABLE</p>
+          <h2 class="section-title">タイムテーブル</h2>
+          <p class="section-lead">
+            出演時間を一覧で確認。バンド名のある行をタップすると、そのアーティストの詳細へ移動します。
+          </p>
+          <div class="schedule-list">
+            <div class="schedule-row">
+              <time datetime="15:00">15:00</time>
+              <div><strong>OPEN</strong><small>開場</small></div>
+              <span class="schedule-badge">INFO</span>
+            </div>
+            <div
+              class="schedule-row"
+              data-artist-link="halo-static"
+              id="slot-halo-static"
+              role="group"
+            >
+              <time datetime="15:30">15:30</time>
+              <div>
+                <strong
+                  ><a
+                    aria-label="HALO STATICの出演者詳細を見る"
+                    class="schedule-artist-link"
+                    href="#artist-halo-static"
+                    >HALO STATIC</a
+                  ></strong
+                ><small>15:30 – 16:00</small>
+              </div>
+              <span class="schedule-badge">詳細</span>
+            </div>
+            <div
+              class="schedule-row"
+              data-artist-link="blue-nova"
+              id="slot-blue-nova"
+              role="group"
+            >
+              <time datetime="16:15">16:15</time>
+              <div>
+                <strong
+                  ><a
+                    aria-label="BLUE NOVAの出演者詳細を見る"
+                    class="schedule-artist-link"
+                    href="#artist-blue-nova"
+                    >BLUE NOVA</a
+                  ></strong
+                ><small>16:15 – 16:45</small>
+              </div>
+              <span class="schedule-badge">詳細</span>
+            </div>
+            <div
+              class="schedule-row"
+              data-artist-link="worn-tape"
+              id="slot-worn-tape"
+              role="group"
+            >
+              <time datetime="17:00">17:00</time>
+              <div>
+                <strong
+                  ><a
+                    aria-label="WORN TAPEの出演者詳細を見る"
+                    class="schedule-artist-link"
+                    href="#artist-worn-tape"
+                    >WORN TAPE</a
+                  ></strong
+                ><small>17:00 – 17:30</small>
+              </div>
+              <span class="schedule-badge">詳細</span>
+            </div>
+            <div class="schedule-row break">
+              <time datetime="17:30">17:30</time>
+              <div><strong>INTERMISSION</strong><small>休憩 30分</small></div>
+              <span class="schedule-badge">BREAK</span>
+            </div>
+            <div
+              class="schedule-row"
+              data-artist-link="monochrome"
+              id="slot-monochrome"
+              role="group"
+            >
+              <time datetime="18:00">18:00</time>
+              <div>
+                <strong
+                  ><a
+                    aria-label="MONOCHROMEの出演者詳細を見る"
+                    class="schedule-artist-link"
+                    href="#artist-monochrome"
+                    >MONOCHROME</a
+                  ></strong
+                ><small>18:00 – 18:30</small>
+              </div>
+              <span class="schedule-badge">詳細</span>
+            </div>
+            <div
+              class="schedule-row"
+              data-artist-link="the-low-tide"
+              id="slot-the-low-tide"
+              role="group"
+            >
+              <time datetime="18:45">18:45</time>
+              <div>
+                <strong
+                  ><a
+                    aria-label="THE LOW TIDEの出演者詳細を見る"
+                    class="schedule-artist-link"
+                    href="#artist-the-low-tide"
+                    >THE LOW TIDE</a
+                  ></strong
+                ><small>18:45 – 19:15</small>
+              </div>
+              <span class="schedule-badge">詳細</span>
+            </div>
+            <div
+              class="schedule-row"
+              data-artist-link="afterglow"
+              id="slot-afterglow"
+              role="group"
+            >
+              <time datetime="19:30">19:30</time>
+              <div>
+                <strong
+                  ><a
+                    aria-label="AFTERGLOWの出演者詳細を見る"
+                    class="schedule-artist-link"
+                    href="#artist-afterglow"
+                    >AFTERGLOW</a
+                  ></strong
+                ><small>19:30 – 20:00</small>
+              </div>
+              <span class="schedule-badge">詳細</span>
+            </div>
+            <div class="schedule-row">
+              <time datetime="20:15">20:15</time>
+              <div><strong>CLOSE</strong><small>終演予定</small></div>
+              <span class="schedule-badge">INFO</span>
+            </div>
+          </div>
+        </section>
+        <section class="wrap" id="access">
+          <p class="section-kicker">04 / ACCESS</p>
+          <h2 class="section-title">会場アクセス</h2>
+          <div class="venue-card">
+            <div
+              aria-label="架空の会場ECHOES ROOMを表現したタイポグラフィのビジュアル"
+              class="venue-visual"
+              role="img"
+            >
+              <span class="venue-kicker">ONE NIGHT / ONE STAGE</span>
+              <strong>ECHOES<br />ROOM</strong>
+              <span class="venue-lower">TOKYO — FICTIONAL VENUE</span>
+            </div>
+            <div class="venue-card-body">
+              <span class="eyebrow">VENUE</span>
+              <h3>ECHOES ROOM <small>（架空の会場）</small></h3>
+              <p>
+                下北沢エリアを舞台に想定した、1ステージの小さなライブハウス。会場名・所在地は創作上の設定です。
+              </p>
+              <dl class="fact-list">
+                <div>
+                  <dt>エリア</dt>
+                  <dd>東京・下北沢エリア（設定）</dd>
+                </div>
+                <div>
+                  <dt>開場 / 開演</dt>
+                  <dd>15:00 / 15:30</dd>
+                </div>
+                <div>
+                  <dt>終演予定</dt>
+                  <dd>20:15</dd>
+                </div>
+              </dl>
+              <p class="disclaimer">
+                ※
+                本イベント・会場は架空です。実在の住所・地図・経路案内は掲載していません。
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="wrap" id="info">
+          <p class="section-kicker">05 / INFORMATION</p>
+          <h2 class="section-title">ご来場前に</h2>
+
+          <div class="guide-panel">
+            <div class="guide-item">
+              <span aria-hidden="true" class="guide-icon">01</span>
+              <div>
+                <strong>入場について</strong>
+                <p>チケット確認後、ドリンク代をお支払いください。</p>
+              </div>
+            </div>
+            <div class="guide-item">
+              <span aria-hidden="true" class="guide-icon">02</span>
+              <div>
+                <strong>再入場</strong>
+                <p>再入場可。受付でリストバンドをご提示ください。</p>
+              </div>
+            </div>
+            <div class="guide-item">
+              <span aria-hidden="true" class="guide-icon">03</span>
+              <div>
+                <strong>撮影・公演時間</strong>
+                <p>
+                  公演中の撮影・録音は原則不可。出演時間は変更になる場合があります。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="ticket" id="ticket">
+            <span class="eyebrow" style="color: #d8b58e"
+              >TICKET / SAMPLE PRICING</span
+            >
+            <h3>チケット情報</h3>
+            <div class="ticket-prices">
+              <div><span>ADV / 前売</span><strong>¥3,500</strong></div>
+              <div><span>DOOR / 当日</span><strong>¥4,000</strong></div>
+            </div>
+            <p class="ticket-supplement">
+              入場時ドリンク代 <b>¥600</b> 別途（いずれも架空の設定価格）
+            </p>
+            <p class="ticket-note">
+              このサイトはポートフォリオ用の架空イベントです。チケットの販売・予約は行っていません。
+            </p>
+            <span
+              aria-label="架空イベントのため購入不可"
+              class="ticket-disabled"
+              >DEMO ONLY — 購入機能はありません</span
+            >
+          </div>
+        </section>
+        <footer class="foot">
+          ECHOES © 2026 — FICTIONAL EVENT / DESIGN STUDY.
+          出演者・開催情報・画像は自主制作の仮設定です。
+        </footer>
+      </main>
+    </div>
+    <nav aria-label="ページ内のクイックナビゲーション" class="quick-nav">
+      <a href="#top"><span aria-hidden="true">⌂</span>TOP</a
+      ><a href="#lineup"><span aria-hidden="true">♫</span>LINEUP</a
+      ><a href="#timetable"><span aria-hidden="true">◷</span>TIME</a
+      ><a href="#access"><span aria-hidden="true">⌖</span>ACCESS</a>
+    </nav>
+    <script defer="" src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,456 @@
+<!doctype html>
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="ECHOES｜架空ライブイベントのモバイルファーストガイド。制作の目的、UI設計、実装、今後の課題を紹介するケーススタディ。"
+      name="description"
+    />
+    <meta content="#10131a" name="theme-color" />
+    <title>ECHOES｜制作実績・ケーススタディ</title>
+    <link href="favicon.ico" rel="shortcut icon" />
+    <link href="style.css" rel="stylesheet" />
+    <link href="../case-common.css" rel="stylesheet" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">本文へスキップ</a>
+    <header class="case-nav" data-open="false">
+      <div class="case-nav-inner">
+        <a class="case-nav-home" href="../../index.html#works"
+          ><span class="case-nav-home-mark">↖</span
+          ><span>PORTFOLIOに戻る</span></a
+        ><span class="case-nav-caption">CASE STUDY <small>/</small> 01—04</span
+        ><button
+          aria-controls="case-nav-links"
+          aria-expanded="false"
+          aria-label="ケーススタディメニューを開く"
+          class="case-nav-toggle"
+          type="button"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          aria-label="ケーススタディ間の移動"
+          class="case-nav-links"
+          id="case-nav-links"
+        >
+          <a data-case="01" href="../aster-roastery/index.html"
+            ><span>01</span> ASTER ROASTERY</a
+          ><a
+            aria-current="page"
+            data-case="02"
+            href="../echoes-case-study/index.html"
+            ><span>02</span> ECHOES</a
+          ><a data-case="03" href="../felica-donut/index.html"
+            ><span>03</span> Felica Donut &amp; Salad</a
+          ><a data-case="04" href="../resonance/index.html"
+            ><span>04</span> RESONANCE</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section
+        aria-labelledby="case-hero-title"
+        class="case-hero case-tone-echoes"
+      >
+        <div class="case-hero-inner">
+          <div class="case-hero-copy">
+            <p class="case-hero-kicker">
+              CASE STUDY <b>02 / 04</b> <span>制作意図・設計・実装</span>
+            </p>
+            <p class="case-hero-type">自主制作 / 音楽イベントガイド</p>
+            <h1 id="case-hero-title">ECHOES</h1>
+            <p class="case-hero-claim">当日の情報を、迷わず使える形に。</p>
+            <p class="case-hero-description">
+              出演者・タイムテーブル・会場案内を行き来しやすく整理。ライブの熱量と、現地で使えるモバイル向け情報設計の両立を目指した。
+            </p>
+            <dl class="case-hero-decisions">
+              <div>
+                <dt>課題</dt>
+                <dd>イベント当日は、欲しい情報を素早く見つける必要がある。</dd>
+              </div>
+              <div>
+                <dt>設計・改善</dt>
+                <dd>固定ナビゲーションと出演者・時間情報の連携を検討。</dd>
+              </div>
+            </dl>
+            <div class="case-hero-actions">
+              <a
+                class="case-primary-cta"
+                href="demo/index.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><span>完成サイトを見る</span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a class="case-secondary-cta" href="#overview"
+                >制作内容を読む <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <p class="case-hero-hint">
+              完成サイトは別タブで開きます。こちらは制作解説ページです。
+            </p>
+          </div>
+          <aside
+            aria-label="ソースコードと画面素材による制作資料"
+            class="case-process-board"
+          >
+            <div class="case-board-top">
+              <span><i></i><i></i><i></i></span
+              ><strong>制作資料 / WORK IN PROGRESS</strong>
+            </div>
+            <div class="case-board-note">
+              <span>PROCESS / 02</span
+              ><strong>設計を、コードと画面で確認。</strong
+              ><small>制作物の実ファイルから抜粋した構成資料</small>
+            </div>
+            <div class="case-code-window">
+              <div class="case-code-caption">
+                <span>SOURCE EXCERPT</span><span>demo/script.js</span>
+              </div>
+              <pre><code>const navLinks = [...document.querySelectorAll('.quick-nav a')];
+const targets = navLinks.map(a =&gt; document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries =&gt; {
+    const visible = entries.filter(entry =&gt; entry.isIntersecting).sort((a,b) =&gt; b.intersectionRatio-a.intersectionRatio)[0];
+    if (!visible) return;
+    navLinks.forEach(link =&gt; {</code></pre>
+            </div>
+            <div class="case-preview-row">
+              <div class="case-preview-thumb">
+                <img
+                  alt="実際のECHOESデモに表示されるアーティスト一覧のスクリーンショット"
+                  loading="eager"
+                  src="assets/lineup-current.webp"
+                />
+              </div>
+              <div class="case-preview-copy">
+                <span>OUTPUT / REFERENCE</span
+                ><strong>アーティスト一覧の画面</strong
+                ><small>完成画面の一部を参考として掲載</small>
+              </div>
+            </div>
+            <p class="case-board-foot">
+              WORKFLOW / 制作工程<br />
+              企画立案 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 利用場面の整理 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 情報設計 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> デザイン <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 実装・検証
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section aria-label="作品の基本情報" class="project-bar">
+        <div class="project-bar-inner page-wrap">
+          <div>
+            <span class="mini-label">PROJECT</span
+            ><strong>架空音楽イベント / 自主制作</strong>
+          </div>
+          <div>
+            <span class="mini-label">FOCUS</span
+            ><strong>モバイルファースト / 情報導線</strong>
+          </div>
+          <div>
+            <span class="mini-label">TECH</span
+            ><strong>HTML / CSS / JavaScript</strong>
+          </div>
+          <div>
+            <span class="mini-label">STATUS</span
+            ><strong>制作完了・公開用デモ</strong>
+          </div>
+        </div>
+      </section>
+      <section class="section page-wrap section-grid overview" id="overview">
+        <div class="section-side"><span>01</span><b>OVERVIEW</b></div>
+        <div class="section-main">
+          <h2>事前と当日、二つの利用場面を想定。</h2>
+          <p class="lede">
+            ライブでは、出演者が気になった瞬間や、次の演奏時間を知りたい場面がある。そうした短時間の情報確認を想定し、スマートフォンでの使いやすさを中心に設計しました。
+          </p>
+          <p><strong>使用ツール：</strong>Visual Studio Code（コーディング） / ブラウザ開発者ツール（表示・動作検証） / ChatGPT（情報設計・実装補助）</p>
+          <p><strong>制作時間：</strong>約20〜25時間（概算・初期制作から改修まで）</p>
+          <p><a class="case-secondary-cta case-requirements-link" href="requirements.pdf" target="_blank" rel="noopener noreferrer"><span class="case-requirements-label">要件定義書を見る（PDF）</span><span aria-hidden="true">↗</span></a></p>
+          <p>バンド活動の経験を、題材選びと画面設計の手がかりにしました。</p>
+          <div class="notice">
+            <b>制作上の前提</b>
+            <p>
+              イベント名、会場、出演者、価格などはすべて架空の設定です。実イベントでの運用や利用者テストを実施した作品ではありません。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="visual-section">
+        <div class="page-wrap">
+          <div class="eyebrow">02 <span>—</span> RESPONSIVE CONCEPT</div>
+          <div class="visual-head visual-head-split">
+            <div class="visual-copy">
+              <h2>PCでも、<br />モバイルの思想を崩さない。</h2>
+              <p>
+                大画面では左をイベントの世界観に、右を約460px幅の情報閲覧領域に。スマホでは縦長のガイドへ切り替えます。
+              </p>
+            </div>
+            <figure class="desktop-shot">
+              <img
+                alt="ECHOESのPC表示。左のライブ映像領域と右の縦長イベントガイド"
+                loading="lazy"
+                src="assets/desktop.webp"
+              />
+              <figcaption>
+                <span>DESKTOP</span> — STICKY BRAND AREA + MOBILE-WIDTH CONTENT
+              </figcaption>
+            </figure>
+          </div>
+          <div class="layout-note">
+            <div>
+              <b>901px以上</b>
+              <p>左側を固定し、右側を通常スクロール。</p>
+            </div>
+            <div>
+              <b>461〜900px</b>
+              <p>
+                中央460px幅のガイドを保持。左右の余白をライブ背景として活用。
+              </p>
+            </div>
+            <div>
+              <b>460px以下</b>
+              <p>コンテンツを画面幅に合わせ、余分な背景動画の再生を抑制。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section page-wrap section-grid" id="approach">
+        <div class="section-side">
+          <span>03</span><b>ISSUE &amp; APPROACH</b>
+        </div>
+        <div class="section-main">
+          <h2>移動回数を減らし、<br /><em>必要な情報を近くに。</em></h2>
+          <div class="issue-list">
+            <article>
+              <div class="issue-num">01</div>
+              <div>
+                <h3>スクロールせずに目的地へ</h3>
+                <p>
+                  縦長サイトで探す手間を抑えるため、画面下部にTOP・LINEUP・TIME・ACCESSのクイックナビを配置しました。
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="issue-num">02</div>
+              <div>
+                <h3>出演時間からアーティストを知る</h3>
+                <p>
+                  タイムテーブルのバンド名から、対応する出演者紹介へ移動できるようにしました。移動先の詳細パネルも開く設計です。
+                </p>
+              </div>
+            </article>
+            <article>
+              <div class="issue-num">03</div>
+              <div>
+                <h3>出演者紹介から時間表に戻る</h3>
+                <p>
+                  詳細欄にも出演時間とタイムテーブルへのリンクを置き、双方向の移動を用意しました。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="feature-section" id="features">
+        <div class="page-wrap">
+          <div class="eyebrow">04 <span>—</span> INTERACTIONS</div>
+          <div class="feature-grid">
+            <div class="feature-copy">
+              <div class="feature-number">04-1 / QUICK ACCESS</div>
+              <h2>主要情報への入口を、画面下部に集約。</h2>
+              <p>
+                会場で何度も確認することを想定し、4つの主要情報への入口を画面下部にまとめました。タップしやすい高さと、項目ごとの役割が分かるラベルを意識しています。
+              </p>
+              <div class="chips">
+                <span>ANCHOR NAVIGATION</span><span>MOBILE FIRST</span>
+              </div>
+            </div>
+            <div class="phone-wrap">
+              <div class="phone">
+                <div class="phone-screen">
+                  <img
+                    alt="スマートフォン版ECHOES。固定下部ナビを備えたイベントガイド"
+                    loading="lazy"
+                    src="assets/mobile.webp"
+                  />
+                </div>
+              </div>
+              <div class="shot-label">MOBILE / FULL PAGE ENTRY</div>
+            </div>
+          </div>
+          <div class="feature-grid feature-reverse">
+            <div class="phone-wrap phone-two">
+              <div class="phone">
+                <div class="phone-screen">
+                  <img
+                    alt="出演者の時間と詳細へのリンクが並ぶタイムテーブル"
+                    loading="lazy"
+                    src="assets/schedule-current.webp"
+                  />
+                </div>
+              </div>
+              <div class="shot-label">TIME TABLE / USER FLOW</div>
+            </div>
+            <div class="feature-copy">
+              <div class="feature-number">04-2 / CONNECTED INFORMATION</div>
+              <h2>時間と出演者を、<br />行き来できる。</h2>
+              <p>
+                出演時間を見て気になったバンドを調べ、また時間表へ戻る。複数の情報を往復する行動を想定し、タイムテーブルと紹介カードを相互につなぎました。
+              </p>
+              <div class="chips">
+                <span>DOM &amp; ANCHORS</span><span>DETAILS / SUMMARY</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section page-wrap section-grid motion-section"
+        id="motion"
+      >
+        <div class="section-side">
+          <span>05</span><b>ACCESSIBILITY &amp; MOTION</b>
+        </div>
+        <div class="section-main">
+          <h2>動きを減らしても、<br /><em>情報は伝わる。</em></h2>
+          <p class="motion-intro">
+            ライブ映像や開閉アニメーションはイベントの雰囲気を伝える一方、動きが負担になる人もいます。そこで、OS・ブラウザの
+            <code>prefers-reduced-motion</code>
+            設定に合わせ、装飾的な動きを抑えられるようにしました。
+          </p>
+          <div
+            class="motion-comparison"
+            role="region"
+            aria-label="通常設定と動きを減らす設定の動作比較"
+            tabindex="0"
+          >
+            <table>
+              <caption>
+                通常表示と動きを減らす設定の比較
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">対象</th>
+                  <th scope="col">通常設定</th>
+                  <th scope="col">動きを減らす設定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">背景のライブ映像</th>
+                  <td>画面幅に合わせて動画を再生</td>
+                  <td>動画を非表示・静止ポスターを表示</td>
+                </tr>
+                <tr>
+                  <th scope="row">MOREの開閉</th>
+                  <td>約290msかけて高さを変化</td>
+                  <td>標準の開閉動作に切り替え</td>
+                </tr>
+                <tr>
+                  <th scope="row">ページ内スクロール</th>
+                  <td>滑らかに移動</td>
+                  <td>即時に移動</td>
+                </tr>
+                <tr>
+                  <th scope="row">CSSの演出</th>
+                  <td>トランジション／アニメーションを使用</td>
+                  <td>原則0.01msへ短縮</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="motion-implementation">
+            <div class="motion-explanation">
+              <span class="motion-label">IMPLEMENTATION</span>
+              <h3>演出の量だけを変え、<br />操作の役割は残す。</h3>
+              <p>
+                利用者の設定をメディアクエリで取得し、CSSの動きをほぼ即時にします。JavaScriptでも同じ設定を確認し、背景動画の再生とMOREの開閉演出を切り替えています。
+              </p>
+              <p>
+                出演者、タイムテーブル、会場情報などを探すための機能は、設定を変えても利用できる設計です。
+              </p>
+            </div>
+            <div class="motion-code-block">
+              <p>CSS / MOTION PREFERENCE</p>
+              <pre><code>@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .brand-video, .ambient-video {
+    display: none !important;
+  }
+}</code></pre>
+            </div>
+          </div>
+          <p class="motion-footnote">
+            ※動画の自動再生はブラウザ側の制限も受けるため、通常設定でも再生できない場合は静止画を使います。
+          </p>
+        </div>
+      </section>
+      <section class="section page-wrap section-grid notes">
+        <div class="section-side">
+          <span>06</span><b>TOOLS &amp; NEXT STEPS</b>
+        </div>
+        <div class="section-main">
+          <h2>技術と制作プロセス。</h2>
+          <div class="summary-cols">
+            <div>
+              <h3>実装に使った技術</h3>
+              <ul>
+                <li>HTML / CSS / JavaScript</li>
+                <li>CSS Grid、Sticky、メディアクエリ</li>
+                <li>ページ内リンクと開閉UI</li>
+                <li>背景動画と静止画フォールバック</li>
+                <li><code>prefers-reduced-motion</code> への配慮</li>
+              </ul>
+            </div>
+            <div>
+              <h3>検証・改善で意識したこと</h3>
+              <ul>
+                <li>背景映像の明るさ</li>
+                <li>背景映像の位置</li>
+                <li>可読性とコンテンツとの接続</li>
+                <li>実機での操作・表示確認</li>
+                <li>支給映像等の公開利用条件の確認</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section page-wrap section-grid" id="learning" aria-labelledby="learning-title">
+        <div class="section-side"><span>07</span><b>LEARNING</b></div>
+        <div class="section-main">
+          <p><strong>制作を通じて学んだこと</strong></p>
+          <h2 id="learning-title">利用シーンから逆算する情報設計</h2>
+          <p>イベント当日の利用場面を想定した制作を通じて、デザインや機能を決める前に、利用者の行動や目的を整理する重要性を学びました。また、アニメーションの演出とアクセシビリティを両立させるための実装方法について理解を深めました。</p>
+        </div>
+      </section>
+      <section class="closing">
+        <div class="page-wrap closing-inner">
+          <div>
+            <div class="eyebrow">VIEW THE PROJECT</div>
+            <h2>当日の動きを、<br /><em>実際に試してみる。</em></h2>
+            <p>LINEUP・TIME TABLE・MOREを操作できるデモを用意しています。</p>
+          </div>
+          <a
+            class="button button-primary"
+            href="demo/index.html"
+            rel="noopener noreferrer"
+            target="_blank"
+            >ECHOESを開く</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer page-wrap">
+      <span>02 / ECHOES — PERSONAL PROJECT</span><a href="#top">BACK TO TOP</a>
+    </footer>
+    <script defer="" src="../case-study-nav.js"></script>
+  </body>
+</html>

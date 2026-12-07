@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#163b34" />
+    <meta
+      name="description"
+      content="RESONANCEの楽器買取相談フォームを体験するデモページ。入力した内容は送信されません。"
+    />
+    <title>楽器買取のご相談（デモ） | RESONANCE</title>
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="trade-in.css" />
+  </head>
+  <body class="trade-in-page">
+    <a class="skip-link" href="#demo-form">本文へ移動</a>
+    <header class="trade-in-header">
+      <a class="wordmark" href="index.html"
+        >resonance<span class="logo-dot">.</span></a
+      ><a class="trade-in-back" href="index.html#trade-in">← サイトへ戻る</a>
+    </header>
+    <main class="trade-in-main">
+      <div class="trade-in-overline">RESONANCE / TRADE-IN</div>
+      <h1>大切な一本の、<br />次のストーリーへ。</h1>
+      <p class="trade-in-lead">
+        使わなくなった楽器について、気軽に相談できるフォームを想定しました。
+      </p>
+      <p class="trade-in-notice">
+        <strong>フォーム体験用のデモです。</strong
+        >入力した情報は送信・保存されません。実際のお申込みや査定はできません。個人情報ではなくサンプルの内容を入力してください。
+      </p>
+      <form id="demo-form" class="trade-in-form" novalidate autocomplete="off">
+        <div class="demo-row">
+          <label for="inquiry-kind">ご相談内容</label
+          ><select id="inquiry-kind" name="inquiry-kind" required>
+            <option value="">選択してください</option>
+            <option>ギター・ベースの買取相談</option>
+            <option>鍵盤・電子楽器の買取相談</option>
+            <option>その他の楽器について</option>
+          </select>
+        </div>
+        <div class="demo-row">
+          <label for="instrument">楽器・メーカー・モデル</label
+          ><input
+            id="instrument"
+            name="instrument"
+            placeholder="例：エレキギター／サンプルモデル"
+            required
+            maxlength="120"
+          />
+        </div>
+        <div class="demo-row">
+          <label for="condition">楽器の状態</label
+          ><select id="condition" name="condition" required>
+            <option value="">選択してください</option>
+            <option>良好</option>
+            <option>使用感あり</option>
+            <option>動作未確認</option>
+            <option>修理が必要</option>
+          </select>
+        </div>
+        <div class="demo-row">
+          <label for="message">ご相談内容（任意）</label
+          ><textarea
+            id="message"
+            name="message"
+            rows="5"
+            maxlength="500"
+            placeholder="例：購入時期や付属品など"
+          ></textarea>
+        </div>
+        <button class="trade-in-submit" type="submit">
+          入力内容を確認する <span aria-hidden="true">↗</span>
+        </button>
+        <p
+          class="demo-form-status"
+          id="demo-form-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+      <a href="index.html#trade-in" class="trade-in-return"
+        >← 楽器サイトに戻る</a
+      >
+    </main>
+    <footer class="trade-in-footer">RESONANCE — CONCEPT STORE / DEMO</footer>
+    <script>
+      const form = document.getElementById('demo-form');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const status = document.getElementById('demo-form-status');
+        if (!form.checkValidity()) {
+          status.textContent = '入力が必要な項目を確認してください。';
+          form.reportValidity();
+          return;
+        }
+        status.textContent =
+          'デモの入力確認ができました。送信・保存はされていません。';
+      });
+    </script>
+  </body>
+</html>

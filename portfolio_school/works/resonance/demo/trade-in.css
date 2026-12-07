@@ -1,0 +1,128 @@
+/* Demo subpage shares the 15px text floor with RESONANCE main page. */
+body.trade-in-page {
+  min-height: 100vh;
+  background: #eef4ed;
+}
+.trade-in-header {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px max(5vw, 22px);
+  border-bottom: 1px solid var(--line);
+}
+.trade-in-header .wordmark {
+  font-size: clamp(32px, 4vw, 44px);
+}
+.trade-in-back,
+.trade-in-return {
+  font-size: clamp(15px, 1.2vw, 17px);
+  border-bottom: 1px solid #84918a;
+  padding: 8px 0;
+}
+.trade-in-main {
+  /* PCではフォームの読みやすさを優先して拡張。SPでは左右の余白を確保。 */
+  width: min(900px, calc(100% - 24px));
+  margin: 90px auto 120px;
+}
+.trade-in-overline {
+  letter-spacing: 0.18em;
+  font-size: clamp(15px, 1.1vw, 16px);
+  font-weight: 700;
+  color: #536a53;
+}
+.trade-in-main h1 {
+  font-size: clamp(38px, 6.3vw, 76px);
+  line-height: 1.35;
+  font-weight: 400;
+  font-family: var(--serif);
+  margin: 20px 0 24px;
+  letter-spacing: 0.02em;
+}
+.trade-in-lead {
+  font-size: 15px;
+  line-height: 2;
+}
+.trade-in-notice {
+  margin: 35px 0;
+  border-left: 3px solid #a6b867;
+  padding: 14px 20px;
+  background: #e6eddc;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 2;
+}
+.trade-in-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+.demo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 9px;
+}
+.demo-row label {
+  font-size: clamp(15px, 1.2vw, 17px);
+  font-weight: 700;
+}
+.demo-row input,
+.demo-row select,
+.demo-row textarea {
+  width: 100%;
+  min-width: 0; /* select の長い選択肢が Grid を押し広げるのを防ぐ */
+  max-width: 100%;
+  padding: 17px 16px;
+  background: #fff;
+  border: 1px solid #c0cabe;
+  border-radius: 0;
+  font: inherit;
+  color: #293a30;
+}
+.demo-row input:focus-visible,
+.demo-row select:focus-visible,
+.demo-row textarea:focus-visible {
+  outline: 2px solid #6f8730;
+  outline-offset: 2px;
+}
+.trade-in-submit {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 17px 23px;
+  color: #f1f6ed;
+  background: #15382f;
+  border: 0;
+  font-weight: 700;
+}
+.trade-in-submit:hover {
+  background: #275043;
+}
+.demo-form-status {
+  min-height: 2em;
+  font-size: clamp(16px, 1.25vw, 18px);
+  color: #285734;
+}
+.trade-in-return {
+  display: inline-block;
+  margin-top: 22px;
+}
+.trade-in-footer {
+  text-align: center;
+  background: #143b32;
+  color: #e6efdc;
+  padding: 27px;
+  font-size: clamp(15px, 1.1vw, 16px);
+  letter-spacing: 0.12em;
+}
+@media (max-width: 680px) {
+  .trade-in-main {
+    margin: 60px auto 85px;
+  }
+  .trade-in-header {
+    min-height: 74px;
+  }
+  .trade-in-back {
+    font-size: clamp(15px, 1.1vw, 16px);
+  }
+}

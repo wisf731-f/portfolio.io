@@ -1,0 +1,981 @@
+@charset "UTF-8";
+/* Consolidated in original cascade order, 2026-11-05. */
+
+/* ========== Source: case-study-shared.css ========== */
+/* CASE STUDY 01—04 / editorial first view. Scoped to .case-* to preserve each project's sections. */
+.case-nav,
+.case-hero,
+.case-nav *,
+.case-hero * {
+  box-sizing: border-box;
+}
+.case-nav {
+  --nav-bg: #1d2324;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  color: #f7f5f0;
+  border-bottom: 1px solid #ffffff2a;
+  font-family: 'Noto Sans JP', sans-serif;
+  box-shadow: 0 2px 18px #00000016;
+}
+.case-nav-inner {
+  width: min(1380px, calc(100% - 72px));
+  min-height: 74px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.case-nav-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  font-size: 12px;
+  letter-spacing: 0.055em;
+  font-weight: 650;
+  color: #f7f5f0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.case-nav-home-mark {
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ffffff4f;
+  border-radius: 50%;
+}
+.case-nav-home:hover,
+.case-nav-home:focus-visible {
+  color: #e9d6b5;
+}
+.case-nav-caption {
+  font:
+    600 10px/1.5 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.13em;
+  opacity: 0.52;
+  white-space: nowrap;
+}
+.case-nav-caption small {
+  font-size: 10px;
+  opacity: 0.6;
+}
+.case-nav-links {
+  margin-left: auto;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  min-height: 74px;
+}
+.case-nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  color: #f7f5f0;
+  text-decoration: none;
+  font:
+    550 11px/1.45 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.008em;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+.case-nav-links a span {
+  font:
+    600 10px/1.5 'Noto Sans JP',
+    sans-serif;
+  opacity: 0.54;
+}
+.case-nav-links a[aria-current='page'] {
+  background: #ffffff14;
+  border-bottom-color: #e2b58c;
+}
+.case-nav-links a:hover {
+  background: #ffffff16;
+}
+.case-nav-toggle {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff60;
+  background: transparent;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+.case-nav-toggle span {
+  width: 19px;
+  height: 1.5px;
+  background: currentColor;
+  display: block;
+  transform-origin: center;
+  transition:
+    transform 0.22s ease,
+    opacity 0.18s ease;
+}
+.case-nav[data-open='true'] .case-nav-toggle span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.case-nav[data-open='true'] .case-nav-toggle span:nth-child(2) {
+  opacity: 0;
+}
+.case-nav[data-open='true'] .case-nav-toggle span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+.case-nav :focus-visible,
+.case-hero :focus-visible {
+  outline: 3px solid #e4a986;
+  outline-offset: 3px;
+}
+
+/* Text leads; actual source and a small output reference explain the production process. */
+.case-hero {
+  --case-ground: #f5f1ea;
+  --case-ink: #282522;
+  --case-soft: #625a51;
+  --case-tint: #a26d50;
+  --case-edge: #d6cfc5;
+  --case-action: #2d2722;
+  --case-action-ink: #fffdf9;
+  position: relative;
+  background: var(--case-ground);
+  color: var(--case-ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.75;
+}
+.case-tone-echoes {
+  --case-ground: #171a21;
+  --case-ink: #f7f1ed;
+  --case-soft: #b9b4bb;
+  --case-tint: #ecb8d1;
+  --case-edge: #45434d;
+  --case-action: #f3d1df;
+  --case-action-ink: #232029;
+}
+.case-tone-felica {
+  --case-ground: #f9f7f1;
+  --case-ink: #243b34;
+  --case-soft: #67736a;
+  --case-tint: #9b755d;
+  --case-edge: #d4d8ca;
+  --case-action: #23493e;
+  --case-action-ink: #fffdf7;
+}
+.case-tone-resonance {
+  --case-ground: #f0f1e9;
+  --case-ink: #1e3d34;
+  --case-soft: #58695e;
+  --case-tint: #698e67;
+  --case-edge: #ccd8cf;
+  --case-action: #19463a;
+  --case-action-ink: #fafff3;
+}
+.case-hero-inner {
+  width: min(1380px, calc(100% - 72px));
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  gap: clamp(36px, 5.3vw, 88px);
+  align-items: center;
+  padding: 70px 0 76px;
+}
+.case-hero-copy {
+  min-width: 0;
+  max-width: 735px;
+}
+.case-hero-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 0 0 42px;
+  font:
+    650 12px/1.5 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--case-tint);
+}
+.case-hero-kicker b {
+  letter-spacing: 0.05em;
+  border: 1px solid var(--case-tint);
+  padding: 5px 9px;
+  font-weight: 600;
+}
+.case-hero-kicker span {
+  color: var(--case-soft);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.case-hero-type {
+  margin: 0 0 8px !important;
+  color: var(--case-soft);
+  font:
+    500 12px/1.7 'Noto Sans JP',
+    sans-serif !important;
+  letter-spacing: 0.05em;
+}
+.case-hero h1 {
+  font-family: Georgia, 'Noto Serif JP', serif;
+  font-weight: 500;
+  font-size: clamp(39px, 4.2vw, 67px);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  margin: 0 0 22px !important;
+  color: var(--case-ink);
+}
+.case-hero-claim {
+  font-family: 'Noto Serif JP', Georgia, serif;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 550;
+  line-height: 1.55;
+  letter-spacing: -0.045em;
+  margin: 0 0 18px !important;
+  color: var(--case-ink);
+}
+.case-hero-description {
+  font-size: 14px !important;
+  line-height: 2 !important;
+  color: var(--case-soft);
+  max-width: 660px;
+  margin: 0 0 30px !important;
+  letter-spacing: 0;
+}
+.case-hero-decisions {
+  border-top: 1px solid var(--case-edge);
+  margin: 0 0 36px;
+  padding: 10px 0 0;
+}
+.case-hero-decisions > div {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 16px;
+  border-bottom: 1px solid var(--case-edge);
+  padding: 13px 0;
+}
+.case-hero-decisions dt {
+  color: var(--case-tint);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+}
+.case-hero-decisions dd {
+  margin: 0;
+  color: var(--case-ink);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.case-hero-actions {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.case-primary-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 68px;
+  min-width: min(320px, 100%);
+  max-width: 100%;
+  padding: 17px 25px;
+  background: var(--case-action);
+  color: var(--case-action-ink) !important;
+  text-decoration: none;
+  font:
+    700 15px/1.5 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 5px 18px #00000012;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.case-primary-cta span:last-child {
+  font-size: 22px;
+  font-weight: 400;
+}
+.case-primary-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px #00000022;
+}
+.case-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--case-ink) !important;
+  font:
+    650 12px/1.5 'Noto Sans JP',
+    sans-serif;
+  text-decoration: none;
+  border-bottom: 1px solid var(--case-tint);
+  padding: 12px 2px;
+}
+.case-secondary-cta:hover {
+  color: var(--case-tint) !important;
+}
+.case-hero-hint {
+  font:
+    400 11px/1.7 'Noto Sans JP',
+    sans-serif !important;
+  color: var(--case-soft);
+  margin: 14px 0 0 !important;
+}
+.case-process-board {
+  min-width: 0;
+  background: #222c31;
+  color: #f2f1eb;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 17px 42px #00000022;
+  overflow: hidden;
+}
+.case-board-top {
+  background: #1a2227;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #ffffff1f;
+  font:
+    550 10px/1.4 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.09em;
+  color: #e4e1da;
+}
+.case-board-top > span {
+  display: flex;
+  gap: 6px;
+}
+.case-board-top i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d6ac85;
+  display: block;
+}
+.case-board-top i:nth-child(2) {
+  background: #a3b6c4;
+}
+.case-board-top i:nth-child(3) {
+  background: #8eae98;
+}
+.case-board-note {
+  padding: 24px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.case-board-note span,
+.case-code-caption,
+.case-preview-copy span,
+.case-board-foot {
+  font:
+    600 10px/1.55 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.1em;
+  color: #b0bac1;
+}
+.case-board-note strong {
+  font:
+    550 19px/1.6 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: #f8f6f1;
+}
+.case-board-note small {
+  font-size: 11px;
+  color: #bac4c8;
+  line-height: 1.8;
+}
+.case-code-window {
+  margin: 0 24px;
+  background: #11191d;
+  border: 1px solid #ffffff24;
+}
+.case-code-caption {
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid #ffffff18;
+}
+.case-code-caption span:last-child {
+  font-size: 9px;
+  color: #9aabb0;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.case-code-window pre {
+  padding: 18px 15px 20px;
+  margin: 0;
+  overflow: auto;
+  max-width: 100%;
+  color: #c5d9c7;
+  font:
+    500 12px/1.9 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    Monaco,
+    monospace;
+  white-space: pre;
+}
+.case-code-window code {
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+}
+.case-preview-row {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 24px 0;
+  padding: 0 0 17px;
+  border-bottom: 1px solid #ffffff20;
+}
+.case-preview-thumb {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #43565b;
+  border: 1px solid #ffffff20;
+}
+.case-preview-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+}
+.case-preview-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.case-preview-copy strong {
+  font:
+    600 13px/1.6 'Noto Sans JP',
+    sans-serif;
+  color: #fff;
+}
+.case-preview-copy small {
+  font:
+    400 10px/1.5 'Noto Sans JP',
+    sans-serif;
+  color: #b6c0c6;
+}
+.case-board-foot {
+  padding: 16px 24px 19px;
+  margin: 0 !important;
+  letter-spacing: 0.17em;
+}
+.case-board-foot span {
+  padding: 0 10px;
+  color: #e8c69e;
+}
+@media (max-width: 1150px) {
+  .case-nav-caption {
+    display: none;
+  }
+  .case-nav-links a {
+    padding: 0 8px;
+    font-size: 10px;
+  }
+  .case-hero-inner {
+    gap: 30px;
+  }
+  .case-hero-kicker {
+    margin-bottom: 27px;
+  }
+}
+@media (max-width: 930px) {
+  .case-nav-inner {
+    width: min(100% - 42px, 1380px);
+    min-height: 66px;
+  }
+  .case-nav-toggle {
+    display: flex;
+  }
+  .case-nav-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: #1d2324;
+    min-height: 0;
+    flex-direction: column;
+    gap: 0;
+    max-height: calc(100dvh - 66px);
+    overflow: auto;
+    box-shadow: 0 18px 30px #0005;
+  }
+  .case-nav[data-open='true'] .case-nav-links {
+    display: flex;
+  }
+  .case-nav-links a {
+    min-height: 56px;
+    font-size: 13px;
+    padding: 14px max(22px, calc((100vw - 1380px) / 2));
+    border-bottom: 1px solid #ffffff24;
+    border-left: 4px solid transparent;
+  }
+  .case-nav-links a[aria-current='page'] {
+    border-left-color: #e3b68d;
+    border-bottom-color: #ffffff24;
+  }
+  .case-nav-links a span {
+    font-size: 11px;
+  }
+  .case-hero-inner {
+    width: min(100% - 50px, 1380px);
+    grid-template-columns: 1fr;
+    gap: 42px;
+    padding: 50px 0 58px;
+  }
+  .case-hero-copy {
+    max-width: 810px;
+  }
+  .case-hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+  }
+  .case-process-board {
+    width: min(100%, 780px);
+  }
+}
+@media (max-width: 560px) {
+  .case-nav-inner {
+    width: calc(100% - 30px);
+  }
+  .case-nav-home {
+    font-size: 11px;
+  }
+  .case-hero-inner {
+    width: calc(100% - 38px);
+    padding: 36px 0 48px;
+    gap: 32px;
+  }
+  .case-hero-kicker {
+    font-size: 10px;
+    gap: 9px;
+    margin-bottom: 29px;
+  }
+  .case-hero-kicker span {
+    font-size: 10px;
+  }
+  .case-hero h1 {
+    font-size: clamp(34px, 9vw, 48px);
+    margin-bottom: 17px !important;
+  }
+  .case-hero-claim {
+    font-size: 20px;
+  }
+  .case-hero-description {
+    font-size: 13px !important;
+    margin-bottom: 23px !important;
+  }
+  .case-hero-decisions {
+    margin-bottom: 26px;
+  }
+  .case-hero-decisions > div {
+    grid-template-columns: 64px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .case-hero-decisions dd {
+    font-size: 12px;
+  }
+  .case-hero-actions {
+    gap: 14px;
+  }
+  .case-primary-cta {
+    min-width: 100%;
+    min-height: 64px;
+  }
+  .case-secondary-cta {
+    padding: 10px 2px;
+  }
+  .case-board-top {
+    padding: 12px 14px;
+  }
+  .case-board-top strong {
+    font-size: 9px;
+  }
+  .case-board-note {
+    padding: 17px 17px 14px;
+  }
+  .case-board-note strong {
+    font-size: 17px;
+  }
+  .case-code-window {
+    margin: 0 17px;
+  }
+  .case-code-window pre {
+    font-size: 11px;
+    padding: 14px 11px;
+    line-height: 1.8;
+  }
+  .case-preview-row {
+    margin: 17px 17px 0;
+    gap: 12px;
+  }
+  .case-preview-copy strong {
+    font-size: 12px;
+  }
+  .case-preview-copy small {
+    font-size: 9px;
+  }
+  .case-board-foot {
+    padding: 14px 17px;
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-nav-toggle span,
+  .case-primary-cta,
+  .case-nav-links a {
+    transition: none;
+  }
+}
+/* Allow long, authentic source lines to wrap instead of hiding the content on phones. */
+.case-code-window pre,
+.case-code-window code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* CASE STUDY / October 30 follow-up: restrained navigation and stronger closing CTA */
+.case-nav-home-mark {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.case-nav-home {
+  gap: 7px;
+}
+/* Earlier school version: shown before the issue and approach summary. */
+.case-initial-version {
+  border: 1px solid var(--case-edge);
+  background: color-mix(in srgb, var(--case-ground) 88%, var(--case-tint));
+  padding: 17px 20px;
+  margin: 0 0 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.case-initial-description {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.case-initial-kicker {
+  font:
+    700 10px/1.5 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.15em;
+  color: var(--case-tint);
+}
+.case-initial-description strong {
+  font:
+    600 15px/1.5 'Noto Sans JP',
+    sans-serif;
+  color: var(--case-ink);
+}
+.case-initial-description small {
+  font:
+    400 11px/1.7 'Noto Sans JP',
+    sans-serif;
+  color: var(--case-soft);
+}
+.case-initial-link {
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border: 1px solid var(--case-tint);
+  color: var(--case-ink) !important;
+  text-decoration: none;
+  font:
+    700 12px/1.6 'Noto Sans JP',
+    sans-serif;
+  transition: background 0.2s;
+}
+.case-initial-link:hover {
+  background: var(--case-edge);
+}
+/* A substantial, consistent final action across all four case pages. */
+.closing .closing-inner,
+.closing > .shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
+  align-items: center;
+  gap: clamp(25px, 5vw, 75px);
+}
+.closing .button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 138px !important;
+  padding: 28px 34px !important;
+  box-sizing: border-box;
+  font:
+    700 clamp(19px, 2vw, 25px)/1.55 'Noto Sans JP',
+    sans-serif !important;
+  letter-spacing: 0.025em;
+  text-align: left;
+  text-decoration: none;
+  border-radius: 0;
+  box-shadow: 0 12px 30px #00000025;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.closing .button::after {
+  content: '↗';
+  font:
+    400 34px/1 Georgia,
+    serif;
+  flex-shrink: 0;
+}
+.closing .button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px #00000031;
+}
+@media (max-width: 960px) {
+  .closing .closing-inner,
+  .closing > .shell {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 25px;
+  }
+  .closing .button {
+    min-height: 112px !important;
+  }
+}
+@media (max-width: 560px) {
+  .case-initial-version {
+    padding: 15px;
+    gap: 12px;
+  }
+  .case-initial-link {
+    width: 100%;
+  }
+  .closing .button {
+    min-height: 106px !important;
+    padding: 22px 24px !important;
+    font-size: 19px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-initial-link,
+  .closing .button {
+    transition: none;
+  }
+}
+
+
+/* ========== Source: case-typography-finish.css ========== */
+/* CASE 01—04 / restrained typography and information proximity, 2026-10-31 */
+.case-nav-home { font-size: 13px; }
+.case-nav-links a { font-size: 12px; }
+.case-nav-links a span { font-size: 11px; }
+.case-hero-description { font-size: 16px !important; line-height: 1.9 !important; }
+.case-hero-decisions dt { font-size: 13px; }
+.case-hero-decisions dd { font-size: 15px; line-height: 1.85; }
+.case-hero-type { font-size: 13px !important; }
+.case-secondary-cta { font-size: 14px; }
+.case-hero-hint { font-size: 12px !important; }
+.case-primary-cta { font-size: 16px; }
+.case-preview-copy strong { font-size: 15px; }
+.case-preview-copy small { font-size: 12px; }
+.case-nav-caption, .case-nav-caption small { font-size: 11px; }
+.case-hero h1 { line-height: 1.22; }
+/* Raise prose sizes, not oversized headings or technical captions. */
+section:not(.case-hero):not(.closing) p:not(.section-kicker):not(.step-tag):not(.eyebrow):not(.label):not(.figure-caption):not(.screenshot-caption):not(.case-board-foot),
+.section-intro p, .intro-body > p, .section-main > p, .issue-grid article p, .feature p,
+.split p, .notes p, .visual-copy p, .motion-section p {
+  font-size: 16px;
+  line-height: 1.95;
+}
+.info-strip strong, .info strong, .project-bar strong { font-size: 15px; }
+/* Before / after is one thought: show both links together directly below the decision summary. */
+.case-hero-actions { align-items: flex-start; flex-direction: column; gap: 13px; }
+.case-compare-group { width: 100%; max-width: 630px; }
+.case-compare-label { margin: 0 0 12px !important; font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .08em; color: var(--case-tint); }
+.case-compare-links { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 10px; }
+.case-version-before, .case-version-after { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.case-version-before > span, .case-version-after > span { color: var(--case-soft); font: 650 11px/1.5 'Noto Sans JP',sans-serif; letter-spacing: .06em; }
+.case-version-before .case-initial-link {
+  min-height: 66px; width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 14px 15px; border: 1px solid var(--case-edge);
+  color: var(--case-ink); text-decoration: none; background: transparent;
+  font: 650 15px/1.4 'Noto Sans JP',sans-serif;
+}
+.case-version-before .case-initial-link:hover { background: #8e8b8120; }
+.case-version-after .case-primary-cta { width: 100%; min-width: 0; min-height: 66px; padding: 14px 17px; }
+@media (max-width: 1150px) and (min-width: 931px) {
+  .case-nav-links a { font-size: 11px; }
+}
+@media (max-width: 930px) {
+  .case-nav-links a { font-size: 15px; }
+  .case-nav-links a span { font-size: 12px; }
+}
+@media (max-width: 560px) {
+  .case-hero-description { font-size: 15px !important; }
+  .case-hero-decisions dd { font-size: 15px; }
+  section:not(.case-hero):not(.closing) p:not(.section-kicker):not(.step-tag):not(.eyebrow):not(.label):not(.figure-caption):not(.screenshot-caption):not(.case-board-foot) { font-size: 15px; }
+  .case-compare-links { grid-template-columns: 1fr; gap: 12px; }
+  .case-version-before .case-initial-link, .case-version-after .case-primary-cta { min-height: 56px; }
+  .case-hero h1 { overflow-wrap: anywhere; }
+}
+/* Base prose scales with the same reading size as the portfolio shell. */
+body { font-size: 16px; }
+
+
+/* ========== Source: case-desktop-legibility.css ========== */
+/* 2026-11-04: Desktop-only readability pass for CASE 01–04.
+   Keep small English utility labels and all mobile type sizes unchanged. */
+@media (min-width: 768px) {
+  /* The primary headline was a little too dominant on large screens. */
+  .case-hero h1 { font-size: clamp(37px, calc(4.2vw - 2px), 65px); }
+
+  /* Content and operations that previously stayed at 13–14px. */
+  .case-hero-type { font-size: 15px !important; }
+  .case-hero-decisions dt { font-size: 15px; }
+  .case-secondary-cta { font-size: 15px; }
+  .case-nav-home { font-size: 15px; }
+
+  /* The reduction-of-motion comparison explains implementation decisions. */
+  .motion-comparison table { font-size: 15px; }
+  .motion-comparison tbody th,
+  .motion-comparison tbody td { font-size: 15px; }
+  .motion-explanation p { font-size: 16px; }
+
+  /* Project-specific explanatory captions (not numbered/English micro-labels). */
+  .project-note p, .project-notes p, .case-note p,
+  .hero-desc, .hero p.summary, .feature-copy p,
+  .build ul, .tech-note, .next-note, .closing p,
+  .text, .info-strip strong, .info strong { font-size: 15px; }
+  .button { font-size: 15px; }
+}
+
+/* 2026-11-04 / Portfolio 6 follow-up: match the author's larger desktop reading scale.
+   Apply to CASE 01–04 only. Utility labels, code and mobile typography remain unchanged. */
+@media (min-width: 768px) {
+  /* Case introductions and the before / after explanation are content, not micro labels. */
+  .case-hero-description { font-size: 19px !important; line-height: 1.85 !important; }
+  .case-hero-type { font-size: 16px !important; }
+  .case-hero-decisions dd { font-size: 18px; line-height: 1.8; }
+  .case-hero-hint { font-size: 14px !important; }
+  .case-secondary-cta, .case-version-before .case-initial-link { font-size: 16px; }
+
+  /* The actual reasoning, before / after and implementation notes should read
+     comfortably without competing with the display headings. */
+  section:not(.case-hero):not(.closing) p:not(.section-kicker):not(.step-tag):not(.eyebrow):not(.label):not(.figure-caption):not(.screenshot-caption):not(.case-board-foot),
+  .section-intro p, .intro-body > p, .section-main > p,
+  .issue-grid article p, .feature-copy p, .feature p,
+  .split p, .notes p, .visual-copy p, .motion-section p,
+  .project-note p, .project-notes p, .case-note p,
+  .hero-desc, .hero p.summary, .tech-note p, .next-note p, .closing p {
+    font-size: 19px;
+    line-height: 1.85;
+  }
+  .case-preview-copy strong { font-size: 18px; }
+  .case-preview-copy small, .case-board-note small { font-size: 14px; }
+  .info-strip strong, .info strong, .project-bar strong { font-size: 18px; }
+  .case-note, .tech-note, .next-note, .notice,
+  .detail-copy, .note-box, .issue-answer { font-size: 18px; }
+  .build li, .build ul, .details-grid li, .feature-grid p { font-size: 18px; line-height: 1.8; }
+  .motion-comparison table,
+  .motion-comparison tbody th,
+  .motion-comparison tbody td { font-size: 17px; line-height: 1.7; }
+  .motion-explanation p { font-size: 19px; }
+  .screenshot-caption, .figure-caption { font-size: 15px; }
+  /* The CASE navigation carries functional information; raise it moderately. */
+  .case-nav-home, .case-nav-links a { font-size: 14px; }
+}
+@media (min-width: 931px) and (max-width: 1179px) {
+  /* Preserve the desktop CASE navigation in the narrower header band. */
+  .case-nav-links a { font-size: 12px; }
+}
+
+
+/* ========== Source: case-reading-rhythm.css ========== */
+/* 2026-11-04: refine CASE 01—04 reading rhythm without changing content or artwork.
+   Keep mobile type sizes and each case's existing design conventions. */
+@media (min-width: 768px) {
+  .case-hero-description {
+    max-width: 60ch;
+    line-height: 1.72 !important;
+    letter-spacing: .012em;
+  }
+  .case-hero-decisions dd { line-height: 1.68; letter-spacing: .006em; }
+  .case-hero-decisions dt { letter-spacing: .04em; }
+  .case-preview-copy strong { line-height: 1.45; }
+  .case-compare-label { margin-bottom: 10px !important; }
+
+  /* Text remains the lead; media remains supporting evidence. */
+  .section-intro p, .intro-body > p, .section-main > p,
+  .issue-grid article p, .feature-copy p, .feature p,
+  .split p, .notes p, .visual-copy p, .motion-section p,
+  .project-note p, .project-notes p, .case-note p,
+  .tech-note p, .next-note p, .closing p {
+    line-height: 1.72;
+    letter-spacing: .008em;
+    max-width: 66ch;
+  }
+  .issue-grid article p, .feature p { max-width: 50ch; }
+  .build li, .details-grid li, .feature-grid p { line-height: 1.7; }
+  .motion-explanation p { line-height: 1.72; }
+}
+
+
+
+/* Requirements PDF: distinguish the document link from ordinary copy. */
+.case-secondary-cta.case-requirements-link {
+  border-bottom: 0;
+}
+.case-requirements-link .case-requirements-label {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: currentColor;
+}
+.case-requirements-link:hover .case-requirements-label,
+.case-requirements-link:focus-visible .case-requirements-label {
+  text-decoration-thickness: 2px;
+}
+.case-requirements-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

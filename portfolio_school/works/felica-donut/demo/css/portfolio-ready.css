@@ -1,0 +1,231 @@
+/* TYPE READABILITY (2026-11-05): Four-site portfolio demo typography.
+   Supporting labels have a 15px floor; body text and hierarchy scale gently
+   with viewport width. Do not shrink only mobile text below 15px. */
+/* Public portfolio edition: content integrity and composition-only adjustments.
+   Preserve the user's original style.css and improvements.css. */
+.fiction-note {
+  color: #71615b;
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.8;
+}
+.news-fiction {
+  max-width: 800px;
+  margin: 20px auto 0;
+  padding-left: 12px;
+  border-left: 2px solid #ddcfcb;
+}
+.menu-heading {
+  max-width: 800px;
+  margin: 0 auto 30px;
+  padding-top: 32px;
+  border-top: 1px solid var(--brand-line);
+}
+.menu-heading .feature-label {
+  margin: 0 0 8px;
+}
+.menu-heading .item-group-title {
+  margin: 0 0 10px;
+  padding-top: 0;
+  border: 0;
+  font-size: clamp(20px, 2vw, 24px);
+}
+.menu-description {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.95;
+  color: #655c59;
+}
+.item-category {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font_en), sans-serif;
+  color: #9b7a71;
+  font-size: clamp(15px, 1.1vw, 16px);
+  letter-spacing: 0.15em;
+}
+.item-caption {
+  min-height: 66px;
+  align-items: center;
+}
+#access {
+  background: #fcf7f5;
+}
+.shop-info-layout {
+  width: min(100%, 1000px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+.shop-photo {
+  min-width: 0;
+}
+.shop-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.shop-photo figcaption {
+  margin-top: 10px;
+  color: #84736d;
+  font-size: clamp(15px, 1.1vw, 16px);
+}
+.shop-info-content {
+  min-width: 0;
+}
+.shop-overline {
+  font-family: var(--font_en), sans-serif;
+  letter-spacing: 0.15em;
+  font-size: clamp(15px, 1.1vw, 16px);
+  color: var(--brand-ink);
+}
+.shop-info-content h3 {
+  font-size: clamp(23px, 2.15vw, 32px);
+  letter-spacing: 0.075em;
+  font-weight: 500;
+  line-height: 1.75;
+  margin: 14px 0 20px;
+}
+.shop-intro {
+  font-size: clamp(16px, 1.3vw, 18px);
+  color: #625852;
+  line-height: 2.05;
+  margin-bottom: 25px;
+}
+.shop-hours {
+  border-top: 1px solid var(--brand-line);
+  margin: 0 0 24px;
+}
+.shop-hours > div {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--brand-line);
+  padding: 16px 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+}
+.shop-hours dt {
+  color: #7b6d67;
+}
+.shop-hours dt span {
+  display: block;
+  font:
+    15px/1.4 var(--font_en),
+    sans-serif;
+  color: #927e75;
+  letter-spacing: 0.11em;
+}
+.shop-hours dd {
+  font-variant-numeric: tabular-nums;
+}
+.shop-hours small {
+  font-size: clamp(15px, 1.1vw, 16px);
+  color: #85766f;
+}
+.fiction-notice {
+  border-left: 3px solid #b7908a;
+  padding: 13px 16px;
+  background: #f5ece8;
+}
+.fiction-label {
+  color: #875051;
+  font:
+    600 15px/1.5 var(--font_en),
+    sans-serif;
+  letter-spacing: 0.15em;
+}
+.fiction-notice p {
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.9;
+  margin: 8px 0 0;
+  color: #62524c;
+}
+.footer-cta {
+  text-align: center;
+  padding: clamp(56px, 7vw, 85px) 20px;
+  background: #f7eae6;
+  border-top: 1px solid #eadad4;
+}
+.footer-cta p {
+  color: #9c7470;
+  font:
+    500 15px/1.5 var(--font_en),
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+.footer-cta h2 {
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 500;
+  line-height: 1.7;
+  margin: 14px 0 22px;
+  letter-spacing: 0.06em;
+}
+.footer-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  min-height: 46px;
+  padding: 11px 23px;
+  border: 1px solid #875051;
+  font-size: clamp(15px, 1.2vw, 17px);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.footer-cta a:hover {
+  background: #875051;
+  color: #fff;
+}
+.footer-fiction {
+  font-size: clamp(15px, 1.1vw, 16px);
+  color: #e3cccc;
+  margin-bottom: 12px;
+}
+@media (max-width: 740px) {
+  .shop-info-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    max-width: 480px;
+  }
+  .shop-photo {
+    max-width: 100%;
+  }
+  .shop-photo img {
+    aspect-ratio: 5 / 4;
+  }
+  .shop-info-content h3 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 540px) {
+  .sp-off {
+    display: none;
+  }
+  .menu-description {
+    font-size: clamp(15px, 1.2vw, 17px);
+  }
+  .shop-hours > div {
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 10px;
+  }
+  .shop-hours dd {
+    font-size: clamp(15px, 1.1vw, 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-cta a {
+    transition: none;
+  }
+}
+
+/* Lightbox is a bundled third-party library; override its text sizes here
+   rather than editing lightbox.css directly. */
+.lb-data .lb-caption,
+.lb-data .lb-number {
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.5;
+}

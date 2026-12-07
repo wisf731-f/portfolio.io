@@ -1,0 +1,408 @@
+<!doctype html>
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#163b34" name="theme-color" />
+    <title>RESONANCE | 心が鳴る、一本に出会う。</title>
+    <meta
+      content="音のある日々を、自分らしく。楽器と音楽のある暮らしを提案するRESONANCEのコンセプトECサイト。"
+      name="description"
+    />
+    <link href="assets/favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="favicon.ico" rel="shortcut icon" />
+    <link href="styles.css" rel="stylesheet" />
+    <script src="app.js?v=20261105-fix1" type="module"></script>
+    <script defer="" src="mobile-nav.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <div class="announcement">
+      <span>INSTRUMENTS FOR YOUR EVERYDAY.</span
+      ><span>ポートフォリオ用コンセプトストア / DEMO</span>
+    </div>
+    <header class="site-header">
+      <a aria-label="RESONANCE トップ" class="wordmark" href="#"
+        >resonance<span class="logo-dot">.</span></a
+      >
+      <nav aria-label="メインナビゲーション" class="desktop-nav">
+        <a href="#collection">Instruments</a><a href="#story">Our story</a
+        ><a href="#journal">Journal</a
+        ><a href="#trade-in">買取</a
+        ><a href="#guide">お買い物ガイド</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="商品を検索" class="icon-button" id="search-open">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </button>
+        <button
+          aria-label="お気に入りを見る"
+          aria-pressed="false"
+          class="icon-button"
+          id="favorites-open"
+        >
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path
+              d="M12 20S3 14.6 3 8.8a4.8 4.8 0 0 1 9-2.3 4.8 4.8 0 0 1 9 2.3C21 14.6 12 20 12 20Z"
+            ></path>
+          </svg>
+        </button>
+        <button aria-label="カートを開く" class="cart-trigger" id="cart-open">
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="M5 7h14l1 14H4L5 7Z M9 8V6a3 3 0 0 1 6 0v2"></path></svg
+          ><span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+          aria-label="メニューを開く"
+          class="icon-button menu-toggle"
+          id="menu-toggle"
+        >
+          <svg aria-hidden="true" viewbox="0 0 24 24">
+            <path d="M3 8h18M3 16h18"></path>
+          </svg>
+        </button>
+      </div>
+      <nav
+        aria-label="モバイルナビゲーション"
+        class="mobile-nav"
+        hidden=""
+        id="mobile-nav"
+      >
+        <a href="#collection">Instruments / 楽器を探す</a
+        ><a href="#story">Our story / 私たちについて</a
+        ><a href="#journal">Journal / 読みもの</a
+        ><a href="#trade-in">買取</a
+        ><a href="#guide">お買い物ガイド</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section aria-labelledby="hero-title" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">A LITTLE MUSIC. A LOT OF YOU.</p>
+          <h1 id="hero-title">Find your<br />own <em>sound.</em></h1>
+          <p class="hero-jp">心が鳴る、一本に出会う。</p>
+          <p class="hero-description">
+            はじめての一音も、次のステージも。<br />あなたらしい音楽は、ここから。
+          </p>
+          <a class="button button-lime" href="#collection">楽器を探す</a>
+        </div>
+        <div class="hero-image">
+          <img
+            alt="深いグリーンの背景に置かれたエレキギター"
+            fetchpriority="high"
+            height="1200"
+            src="assets/hero.webp"
+            width="1800"
+          /><span class="image-index">01 — THE ELECTRIC COLLECTION</span>
+        </div>
+        <div class="hero-bottom">
+          <span>GOOD INSTRUMENTS. GREAT POSSIBILITIES.</span>
+        </div>
+      </section>
+      <section
+        aria-labelledby="collection-title"
+        class="collection section"
+        id="collection"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE COLLECTION</p>
+            <h2 id="collection-title">次の音を、見つけよう。</h2>
+          </div>
+        </div>
+        <div class="collection-tools">
+          <div aria-label="楽器カテゴリ" class="filter-list" role="group">
+            <button
+              aria-pressed="true"
+              class="filter active"
+              data-category="all"
+            >
+              すべて<span>08</span></button
+            ><button aria-pressed="false" class="filter" data-category="guitar">
+              ギター</button
+            ><button aria-pressed="false" class="filter" data-category="keys">
+              鍵盤</button
+            ><button aria-pressed="false" class="filter" data-category="drums">
+              ドラム</button
+            ><button aria-pressed="false" class="filter" data-category="gear">
+              弦楽器・ギア
+            </button>
+          </div>
+          <div class="sort-control">
+            <label for="sort">並び順</label
+            ><select id="sort">
+              <option value="curated">おすすめ</option>
+              <option value="low">価格が低い順</option>
+              <option value="high">価格が高い順</option>
+            </select>
+          </div>
+        </div>
+        <div class="search-row">
+          <label class="search-field" for="search"
+            ><span class="visually-hidden">商品名・キーワードで検索</span
+            ><svg aria-hidden="true" viewbox="0 0 24 24">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m16 16 5 5"></path></svg
+            ><input
+              autocomplete="off"
+              id="search"
+              placeholder="商品名・キーワードで探す"
+              type="search"
+          /></label>
+          <p id="result-count" role="status">8 items</p>
+          <button class="text-link" hidden="" id="favorites-clear">
+            お気に入り表示を解除
+          </button>
+        </div>
+        <div
+          aria-label="商品一覧。左右キーで表示ページを切り替え"
+          class="product-grid"
+          id="product-grid"
+          role="region"
+          tabindex="0"
+        ></div>
+        <div class="catalog-controls" hidden="" id="catalog-controls">
+          <p class="catalog-scroll-hint">横にスクロールして商品を見る</p>
+          <div class="catalog-navigation">
+            <span
+              aria-atomic="true"
+              aria-live="polite"
+              class="catalog-position"
+              data-position=""
+              role="status"
+              >01 / 08</span
+            ><input
+              aria-controls="product-grid"
+              aria-label="商品一覧の表示ページ"
+              class="catalog-progress"
+              max="8"
+              min="1"
+              type="range"
+              value="1"
+            /><button
+              aria-controls="product-grid"
+              aria-label="前の商品を表示"
+              class="catalog-arrow"
+              data-page="previous"
+              type="button"
+            >
+              ←</button
+            ><button
+              aria-controls="product-grid"
+              aria-label="次の商品を表示"
+              class="catalog-arrow"
+              data-page="next"
+              type="button"
+            >
+              →
+            </button>
+          </div>
+        </div>
+        <noscript
+          ><p>
+            商品一覧とカートの利用にはJavaScriptを有効にしてください。
+          </p></noscript
+        >
+        <p class="catalog-note">
+          掲載商品名・価格はデモ用です。写真はイメージであり、実際の販売は行っていません。
+        </p>
+      </section>
+      <section aria-labelledby="story-title" class="story" id="story">
+        <div class="story-photo">
+          <img
+            alt="窓辺にギターや鍵盤が並ぶ音楽のある部屋"
+            decoding="async"
+            height="1200"
+            loading="lazy"
+            src="assets/studio.webp"
+            width="1800"
+          />
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">OUR PHILOSOPHY</p>
+          <h2 id="story-title">
+            楽器を買う。<br />その先の毎日が、<br />ちょっと変わる。
+          </h2>
+          <p>
+            ふと手を伸ばしたくなるかたち。<br />何度でも鳴らしたくなる音。<br />そんな一本があるだけで、いつもの部屋が<br />自分だけのステージになる。
+          </p>
+          <p>
+            RESONANCEが届けたいのは、<br />楽器と出会う、その先の楽しさです。
+          </p>
+          <a class="underlined" href="#collection">あなたの一本を探す </a>
+        </div>
+      </section>
+      <section
+        aria-labelledby="journal-title"
+        class="journal section"
+        id="journal"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE RESONANCE JOURNAL</p>
+            <h2 id="journal-title">音楽のある日々。</h2>
+          </div>
+          <span class="heading-note">READ. PLAY. REPEAT.</span>
+        </div>
+        <div class="journal-grid">
+          <button class="journal-card" data-article="first">
+            <div class="journal-image">
+              <img
+                alt="ギターやピック、エフェクターのディテール"
+                height="1000"
+                loading="lazy"
+                src="assets/journal.webp"
+                width="800"
+              />
+            </div>
+            <span class="article-meta">GUIDE / 01</span>
+            <h3>最初の一本は、<br />「好き」から選んでいい。</h3>
+            <span class="underlined">読みものを開く</span></button
+          ><button class="journal-card journal-wide" data-article="room">
+            <div class="journal-image">
+              <img
+                alt="自然光が差す部屋に並ぶ楽器"
+                height="1200"
+                loading="lazy"
+                src="assets/studio.webp"
+                width="1800"
+              />
+            </div>
+            <span class="article-meta">LIFESTYLE / 02</span>
+            <h3>いつもの部屋に、<br />音楽の居場所をつくる。</h3>
+            <span class="underlined">読みものを開く</span>
+          </button>
+        </div>
+      </section>
+      <!-- 読みものに続く買取相談の導線。デモ用フォームへ移動します。 -->
+      <section
+        aria-labelledby="trade-in-title"
+        class="trade-in-section section"
+        id="trade-in"
+      >
+        <a
+          aria-label="楽器買取の相談デモフォームへ進む"
+          class="trade-in-banner"
+          href="trade-in.html"
+        >
+          <img
+            alt=""
+            class="trade-in-photo"
+            loading="lazy"
+            src="assets/hero.webp"
+          />
+          <div class="trade-in-copy">
+            <span class="eyebrow">RESONANCE / TRADE-IN SERVICE</span>
+            <h2 id="trade-in-title">次の音へ、<br />つないでいく。</h2>
+            <p>大切にしてきた一本を、次の誰かへ。</p>
+            <span class="trade-in-action">買取について相談する</span>
+          </div>
+        </a>
+      </section>
+      <section class="help-section section" id="guide">
+        <p class="eyebrow">BEFORE YOU PLAY</p>
+        <h2>お買いものガイド</h2>
+        <div class="faq-list">
+          <details>
+            <summary>
+              このストアで購入できますか？<span aria-hidden="true">＋</span>
+            </summary>
+            <p>
+              ポートフォリオ用の架空ECサイトです。検索・お気に入り・カート・注文内容の確認を体験できますが、実際の購入・決済・配送は行いません。
+            </p>
+          </details>
+          <details>
+            <summary>
+              商品名や価格について<span aria-hidden="true">＋</span>
+            </summary>
+            <p>
+              商品名・価格・説明は、このサイトのUIを体験するためのサンプルです。写真に写る実在ブランドの型番や仕様、販売価格を表すものではありません。
+            </p>
+          </details>
+          <details>
+            <summary>
+              カートやお気に入りは保存されますか？<span aria-hidden="true"
+                >＋</span
+              >
+            </summary>
+            <p>
+              ブラウザの保存機能が利用できる場合、この端末内に保存します。外部への送信やアカウント登録はありません。保存機能を利用できない場合も、ページを開いている間は操作できます。
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-top">
+        <a class="wordmark" href="#"
+          >resonance<span class="logo-dot">.</span></a
+        >
+        <p>Make room for music.</p>
+        <a href="#collection">楽器を探す</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RESONANCE — CONCEPT STORE</p>
+        <p>自主制作 / 架空の楽器店・購入不可</p>
+        <a href="#guide">このサイトについて</a
+        ><a href="credits.html">写真の出典</a>
+      </div>
+    </footer>
+    <dialog
+      aria-labelledby="product-title"
+      class="product-dialog"
+      id="product-dialog"
+    >
+      <button
+        aria-label="商品詳細を閉じる"
+        class="dialog-close icon-button"
+        data-close=""
+      >
+        ×
+      </button>
+      <div id="product-detail"></div>
+    </dialog>
+    <dialog aria-labelledby="cart-title" class="cart-dialog" id="cart-dialog">
+      <div class="drawer-heading">
+        <div>
+          <p class="eyebrow">YOUR SELECTION</p>
+          <h2 id="cart-title">カート</h2>
+        </div>
+        <button
+          aria-label="カートを閉じる"
+          class="dialog-close icon-button"
+          data-close=""
+        >
+          ×
+        </button>
+      </div>
+      <div id="cart-content"></div>
+    </dialog>
+    <dialog
+      aria-labelledby="article-title"
+      class="article-dialog"
+      id="article-dialog"
+    >
+      <button
+        aria-label="読みものを閉じる"
+        class="dialog-close icon-button"
+        data-close=""
+      >
+        ×
+      </button>
+      <div id="article-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>

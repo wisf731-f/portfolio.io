@@ -1,0 +1,808 @@
+@charset "UTF-8";
+/* Consolidated in original cascade order, 2026-11-05. */
+
+/* ========== Source: works-carousel.css ========== */
+/* WORKS — snap carousel with accessible buttons and drag */
+.works-carousel {
+  position: relative;
+  min-width: 0;
+}
+.works-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 0 0 20px;
+}
+.works-help {
+  font: 11px var(--mono);
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.works-carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.works-carousel-controls[hidden] {
+  display: none;
+}
+.works-page {
+  font: 600 12px var(--mono);
+  color: var(--accent);
+  white-space: nowrap;
+  min-width: 75px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.works-arrow {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font: 23px/1 var(--mono);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.works-arrow:hover {
+  background: var(--accent);
+  color: #11151b;
+}
+.works-arrow:active {
+  transform: scale(0.95);
+}
+.works-arrow:focus-visible,
+.works-dot:focus-visible,
+.works-track:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.works-track.works-grid {
+  display: flex;
+  grid-template-columns: none;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  padding: 6px 2px 18px 0;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+.works-track.works-grid::-webkit-scrollbar {
+  display: none;
+}
+.works-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.works-track.is-dragging a {
+  pointer-events: none;
+}
+.works-track .work-card {
+  flex: 0 0 clamp(315px, 46%, 515px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+}
+.works-track .work-card:hover {
+  transform: none;
+}
+.works-track .work-card .work-media {
+  flex: 0 0 auto;
+}
+.works-track .work-card .work-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.works-track .work-summary {
+  min-height: 3em;
+}
+.works-track .work-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 25px;
+}
+.works-track .work-links .text-link {
+  margin-top: 0;
+  white-space: nowrap;
+}
+.works-track .work-links .work-demo-link {
+  color: var(--accent);
+}
+.works-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  align-items: center;
+  margin-top: 9px;
+}
+.works-progress {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.works-dot {
+  height: 9px;
+  width: 27px;
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.15s,
+    width 0.15s;
+}
+.works-dot[aria-pressed="true"] {
+  width: 44px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.works-footnote {
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+}
+html[data-theme="pop"] .works-arrow {
+  border: 3px solid #4154aa;
+  box-shadow: 3px 3px 0 #f0a6cb;
+  background: #fff0af;
+  color: #36459a;
+  font-weight: 700;
+}
+html[data-theme="pop"] .works-arrow:hover {
+  background: #ffd16f;
+}
+html[data-theme="pop"] .works-page {
+  color: #3b51a6;
+  font: 700 13px var(--font-pixel);
+}
+html[data-theme="pop"] .works-help,
+html[data-theme="pop"] .works-footnote {
+  font-family: var(--font-pixel);
+  color: #465ba8;
+}
+html[data-theme="pop"] .works-track .work-card {
+  box-shadow: 6px 6px 0 #d1aedd;
+}
+html[data-theme="pop"] .works-dot {
+  border: 2px solid #4358b1;
+  background: #fff4d0;
+  height: 12px;
+}
+html[data-theme="pop"] .works-dot[aria-pressed="true"] {
+  background: #ff97c5;
+}
+html[data-theme="pop"] .works-track .work-links .text-link {
+  font-size: 11px;
+}
+@media (max-width: 900px) {
+  .works-track .work-card {
+    flex-basis: clamp(300px, 62%, 470px);
+  }
+}
+@media (max-width: 680px) {
+  .works-toolbar {
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .works-help {
+    font-size: 10px;
+  }
+  .works-page {
+    min-width: 60px;
+  }
+  .works-arrow {
+    width: 36px;
+    height: 36px;
+  }
+  .works-track.works-grid {
+    gap: 16px;
+    padding-bottom: 15px;
+  }
+  .works-track .work-card {
+    flex-basis: calc(100% - 42px);
+  }
+  .works-track .work-name h3 {
+    font-size: clamp(18px, 5.4vw, 25px);
+  }
+  .works-footnote {
+    display: none;
+  }
+  .works-track .work-links {
+    gap: 18px;
+    padding-top: 20px;
+  }
+  .works-track .work-links .text-link {
+    font-size: 10px;
+  }
+  html[data-theme="pop"] .works-track .work-name h3 {
+    font-size: clamp(18px, 5.4vw, 24px);
+  }
+}
+@media (max-width: 370px) {
+  .works-help {
+    width: 100%;
+  }
+  .works-carousel-controls {
+    margin-left: auto;
+  }
+  .works-track .work-card {
+    flex-basis: calc(100% - 36px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .works-track.works-grid {
+    scroll-behavior: auto;
+  }
+  .works-arrow,
+  .works-dot {
+    transition: none;
+  }
+}
+
+/* 画像からもカードを掴んでドラッグできる。通常のクリックリンクは維持 */
+.works-track .work-media,
+.works-track .work-media img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+.works-track .work-media img {
+  pointer-events: auto;
+}
+.works-track.is-dragging .work-media {
+  cursor: grabbing;
+}
+
+
+/* ========== Source: content-update.css ========== */
+/* v2 content update — kept separate so visual baseline stays easy to adjust. */
+
+/* A name is necessary; decorative pseudo CTAs are not. */
+.about-name {
+  font: 600 clamp(15px, 1.8vw, 20px)/1.4 var(--mono);
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin: 0 0 20px;
+}
+html[data-theme="pop"] .about-name {
+  font: 700 clamp(15px, 1.8vw, 19px)/1.5 var(--font-pixel);
+  color: #354ca2;
+  letter-spacing: 0.045em;
+}
+.contact-email {
+  display: inline-block;
+  margin: 27px auto 0;
+  font: 500 clamp(14px, 2.1vw, 21px)/1.4 var(--mono);
+  letter-spacing: 0.01em;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--accent);
+  overflow-wrap: anywhere;
+}
+.contact-email:hover {
+  color: var(--accent);
+}
+html[data-theme="pop"] .contact-email {
+  padding: 12px 19px;
+  background: #fffdf9;
+  border: 3px solid #4958ac;
+  box-shadow: 4px 4px 0 #eeadd2;
+  color: #394ca5;
+  font: 700 clamp(13px, 2vw, 17px)/1.4 var(--font-pixel);
+}
+html[data-theme="pop"] .contact-email:hover {
+  background: #fff1b7;
+}
+
+/* The modal shows the image first, then evidence-based explanatory copy. */
+.banner-dialog {
+  width: min(1130px, calc(100% - 28px));
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.banner-dialog-panel {
+  padding: 24px 26px 28px;
+}
+.banner-dialog-top {
+  align-items: start;
+  margin-bottom: 20px;
+  gap: 18px;
+}
+.banner-dialog-subtitle {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.banner-dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.9fr);
+  align-items: start;
+  gap: 28px;
+}
+.banner-dialog-media {
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  padding: 13px;
+  background: #101118;
+}
+.banner-dialog-media img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 74dvh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.banner-dialog-media figcaption {
+  font: 10px/1.6 var(--mono);
+  letter-spacing: 0.025em;
+  color: #d3d0ce;
+  text-align: center;
+  margin-top: 10px;
+}
+.banner-dialog-info {
+  min-width: 0;
+}
+.banner-dialog-meta {
+  font: 11px/1.8 var(--mono);
+  color: var(--muted);
+  margin: 0 0 15px;
+}
+.banner-info-group {
+  padding: 0 0 17px;
+  margin: 0 0 17px;
+  border-bottom: 1px solid var(--line);
+}
+.banner-info-group h4 {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.banner-info-group p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--text);
+  margin: 0;
+}
+.banner-brief,
+.banner-process {
+  border: 1px solid var(--line);
+  margin-top: 13px;
+  background: var(--panel-alt);
+}
+.banner-brief summary,
+.banner-process summary {
+  cursor: pointer;
+  padding: 13px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  list-style-position: inside;
+}
+.banner-brief summary:hover,
+.banner-process summary:hover {
+  color: var(--accent);
+}
+.banner-brief summary:focus-visible,
+.banner-process summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.banner-brief[open] summary,
+.banner-process[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.banner-brief-list {
+  margin: 0;
+  padding: 5px 16px 10px;
+}
+.banner-brief-list > div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.banner-brief-list > div:last-child {
+  border-bottom: 0;
+}
+.banner-brief-list dt {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.banner-brief-list dd {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+.banner-brief-note {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  padding: 0 16px 15px;
+  margin: 0;
+}
+.banner-process figure {
+  margin: 0;
+  padding: 15px;
+}
+.banner-process img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+}
+.banner-process figcaption {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.banner-dialog-actions {
+  margin-top: 20px;
+}
+.banner-download {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  line-height: 1.6;
+  text-align: center;
+}
+.banner-download:hover {
+  color: var(--accent);
+}
+.banner-dialog-bottom {
+  display: none;
+} /* Older modal styling is not used in v2 content update. */
+/* Retain a coherent light treatment without mimicking CLASSIC aesthetics. */
+html[data-theme="pop"] .banner-dialog-subtitle,
+html[data-theme="pop"] .banner-dialog-meta {
+  color: #5664a3;
+}
+html[data-theme="pop"] .banner-info-group h4 {
+  font: 700 13px/1.55 var(--font-pixel);
+  color: #324aa6;
+}
+html[data-theme="pop"] .banner-info-group p {
+  font: 500 12px/1.9 var(--font-pixel);
+  color: #354b8d;
+}
+html[data-theme="pop"] .banner-brief,
+html[data-theme="pop"] .banner-process {
+  background: #fff8e7;
+  border: 2px solid #b7abdc;
+}
+html[data-theme="pop"] .banner-brief summary,
+html[data-theme="pop"] .banner-process summary {
+  font: 700 12px/1.6 var(--font-pixel);
+  color: #354ca5;
+}
+html[data-theme="pop"] .banner-brief-list dt {
+  color: #344ba2;
+  font: 700 11px/1.6 var(--font-pixel);
+}
+html[data-theme="pop"] .banner-brief-list dd,
+html[data-theme="pop"] .banner-brief-note,
+html[data-theme="pop"] .banner-process figcaption {
+  color: #5665a5;
+  font: 500 11px/1.8 var(--font-pixel);
+}
+html[data-theme="pop"] .banner-dialog-media {
+  background: #fff3e4;
+  border: 2px solid #a5a1d1;
+}
+html[data-theme="pop"] .banner-dialog-media figcaption {
+  color: #485ca9;
+}
+html[data-theme="pop"] .banner-dialog-top {
+  border-bottom: 2px dotted #b5abe4;
+  padding-bottom: 14px;
+}
+@media (max-width: 760px) {
+  .banner-dialog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+  .banner-dialog-panel {
+    padding: 15px 15px 20px;
+  }
+  .banner-dialog-media img {
+    max-height: 56dvh;
+  }
+  .banner-dialog {
+    max-height: 92dvh;
+  }
+}
+@media (max-width: 420px) {
+  .banner-dialog {
+    width: calc(100% - 16px);
+  }
+  .banner-dialog-panel {
+    padding: 11px 11px 17px;
+  }
+  .banner-dialog-top {
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .banner-dialog-top h3 {
+    font-size: 20px;
+  }
+  .banner-dialog-media {
+    padding: 7px;
+  }
+  .banner-dialog-media img {
+    max-height: 48dvh;
+  }
+  .banner-download {
+    width: 100%;
+  }
+  .contact-email {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-dialog * {
+    scroll-behavior: auto;
+  }
+}
+
+/* Concise, visible disclosure near the banner gallery. */
+.graphic-disclaimer {
+  max-width: 72ch;
+  margin: 24px auto 8px;
+  padding-inline: 12px;
+  color: var(--muted);
+  text-align: center;
+  font-size: clamp(11px, 1vw, 13px);
+  line-height: 1.85;
+}
+html[data-theme="pop"] .graphic-disclaimer { color: #5265a1; }
+
+
+/* ========== Source: banner-and-classic-hero.css ========== */
+/* Banner interactions and CLASSIC desktop hero stills — 2026-10-28. */
+
+/* Keep both banner actions accessible and distinct. */
+.banner-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.banner-full-open {
+  border: 1px solid var(--line);
+  padding: 9px 13px;
+  background: transparent;
+  color: var(--text);
+  font: 500 11px/1.5 var(--mono);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.banner-full-open:hover {
+  border-color: var(--accent);
+  background: var(--panel-alt);
+}
+html[data-theme='pop'] .banner-full-open {
+  background: #fff4cf;
+  color: #374eae;
+  border: 2px solid #5364b7;
+  box-shadow: 2px 2px 0 #e9a9c9;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+html[data-theme='pop'] .banner-full-open:hover {
+  background: #ffe7a1;
+}
+
+/* Full-viewport PNG presentation; contain guarantees the complete artwork. */
+.banner-full-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: #0d1016;
+  color: #f7f4ee;
+  overflow: hidden;
+}
+.banner-full-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+.banner-full-content {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px clamp(12px, 2.5vw, 36px) 22px;
+}
+.banner-full-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 12px;
+}
+.banner-full-toolbar p {
+  font: 500 12px/1.5 var(--mono);
+  letter-spacing: 0.08em;
+}
+.banner-full-close {
+  border: 1px solid #8c939e;
+  background: #20262f;
+  color: #fff;
+  padding: 9px 15px;
+  font: 500 12px/1.5 var(--mono);
+}
+.banner-full-close:hover {
+  background: #3d4651;
+}
+.banner-full-dialog img {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin-inline: auto;
+}
+html[data-theme='pop'] .banner-full-dialog {
+  background: #151421;
+  color: #fff6ec;
+}
+html[data-theme='pop'] .banner-full-toolbar p {
+  font-family: var(--font-pixel);
+}
+html[data-theme='pop'] .banner-full-close {
+  border-color: #d7b1d4;
+}
+
+/* CLASSIC hero / decorative infinite ticker
+ * - Two identical eight-card groups form one continuous cycle.
+ * - Each group reserves trailing gap so translateX(-50%) joins without a jump.
+ * - The masked viewport keeps the original 740px x ~115px footprint.
+ * - Keep it decorative: the actual work and banner links remain further down.
+ */
+@keyframes hero-showcase-scroll {
+  to { transform: translateX(-50%); }
+}
+@media (min-width: 1200px) {
+  html[data-theme='classic'] .hero-inner {
+    align-items: flex-start;
+    padding-top: clamp(55px, 5vw, 88px);
+    padding-bottom: 164px;
+  }
+  html[data-theme='classic'] .hero-showcase {
+    --showcase-gap: 13px;
+    --showcase-card-width: 171px;
+    display: block;
+    position: absolute;
+    left: max(28px, calc((100% - 1160px) / 2));
+    right: auto;
+    top: auto;
+    bottom: 27px;
+    transform: none;
+    width: min(740px, calc(100% - 56px));
+    height: 116px;
+    overflow: hidden;
+    opacity: 0.79;
+    pointer-events: none;
+    filter: saturate(0.85);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  html[data-theme='classic'] .hero-showcase-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: hero-showcase-scroll 50s linear infinite;
+    will-change: transform;
+  }
+  html[data-theme='classic'] .hero-showcase-group {
+    display: flex;
+    flex: none;
+    align-items: start;
+    gap: var(--showcase-gap);
+    padding-right: var(--showcase-gap);
+  }
+  html[data-theme='classic'] .hero-showcase .hero-preview {
+    flex: 0 0 var(--showcase-card-width);
+    width: var(--showcase-card-width);
+    position: relative;
+    inset: auto;
+    transform: none;
+    margin: 0;
+    padding: 5px 5px 0;
+    background: rgba(8, 11, 17, 0.93);
+    border: 1px solid rgba(235, 232, 221, 0.19);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.27);
+    overflow: hidden;
+  }
+  html[data-theme='classic'] .hero-preview img {
+    width: 100%;
+    height: 82px;
+    object-fit: cover;
+  }
+  html[data-theme='classic'] .hero-preview figcaption {
+    padding: 6px 5px 7px;
+    font: 500 9px/1.35 var(--mono);
+    letter-spacing: 0.08em;
+    color: #dbd4c6;
+    white-space: nowrap;
+  }
+}
+/* Preserve the prior responsive design: no showcase in POP or narrow CLASSIC. */
+@media (max-width: 1199px) {
+  html[data-theme='classic'] .hero-showcase { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1200px) {
+  html[data-theme='classic'] .hero-showcase {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.85;
+  }
+  html[data-theme='classic'] .hero-showcase-track {
+    animation: none;
+    will-change: auto;
+  }
+  /* With reduced motion, show a stationary row without changing the hero footprint. */
+  html[data-theme='classic'] .hero-showcase {
+    --showcase-gap: 9px;
+    --showcase-card-width: 137px;
+  }
+  html[data-theme='classic'] .hero-preview img { height: 82px; }
+}
+@media (max-width: 430px) {
+  .banner-full-content {
+    padding: 12px 8px 15px;
+  }
+  .banner-full-toolbar p {
+    font-size: 10px;
+  }
+  .banner-card-actions {
+    gap: 12px 16px;
+  }
+}
+

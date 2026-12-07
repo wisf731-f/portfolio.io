@@ -1,0 +1,403 @@
+<!doctype html>
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta
+      content="架空のコーヒーロースタリー「ASTER ROASTERY」の自主制作サイト。制作背景、UI改善、技術実装、検証プロセスを紹介します。"
+      name="description"
+    />
+    <title>ASTER ROASTERY｜制作実績・ケーススタディ</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="favicon.ico" rel="shortcut icon" />
+    <link href="style.css" rel="stylesheet" />
+    <link href="../case-common.css" rel="stylesheet" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#content">本文へスキップ</a>
+    <header class="case-nav" data-open="false">
+      <div class="case-nav-inner">
+        <a class="case-nav-home" href="../../index.html#works"
+          ><span class="case-nav-home-mark">↖</span
+          ><span>PORTFOLIOに戻る</span></a
+        ><span class="case-nav-caption">CASE STUDY <small>/</small> 01—04</span
+        ><button
+          aria-controls="case-nav-links"
+          aria-expanded="false"
+          aria-label="ケーススタディメニューを開く"
+          class="case-nav-toggle"
+          type="button"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <nav
+          aria-label="ケーススタディ間の移動"
+          class="case-nav-links"
+          id="case-nav-links"
+        >
+          <a
+            aria-current="page"
+            data-case="01"
+            href="../aster-roastery/index.html"
+            ><span>01</span> ASTER ROASTERY</a
+          ><a data-case="02" href="../echoes-case-study/index.html"
+            ><span>02</span> ECHOES</a
+          ><a data-case="03" href="../felica-donut/index.html"
+            ><span>03</span> Felica Donut &amp; Salad</a
+          ><a data-case="04" href="../resonance/index.html"
+            ><span>04</span> RESONANCE</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <section
+        aria-labelledby="case-hero-title"
+        class="case-hero case-tone-aster"
+      >
+        <div class="case-hero-inner">
+          <div class="case-hero-copy">
+            <p class="case-hero-kicker">
+              CASE STUDY <b>01 / 04</b> <span>制作意図・設計・実装</span>
+            </p>
+            <p class="case-hero-type">授業課題を発展 / コーヒーロースタリー</p>
+            <h1 id="case-hero-title">ASTER ROASTERY</h1>
+            <p class="case-hero-claim">商品の魅力を、選びやすさにつなぐ。</p>
+            <p class="case-hero-description">
+              雰囲気を伝えるだけで終わらせず、コーヒー豆を探し、比較し、詳細を知るまでの流れを設計したWebサイト。
+            </p>
+            <dl class="case-hero-decisions">
+              <div>
+                <dt>課題</dt>
+                <dd>商品が少なく、比較に必要な情報も分散していた。</dd>
+              </div>
+              <div>
+                <dt>設計・改善</dt>
+                <dd>12種類の一覧・焙煎度フィルター・詳細モーダルを整備。</dd>
+              </div>
+            </dl>
+            <div class="case-hero-actions">
+              <div class="case-compare-group" aria-label="初期版と完成版の比較">
+      
+                <div class="case-compare-links">
+                  <div class="case-version-before"><span>BEFORE / 初期版</span><a
+                class="case-initial-link"
+                href="https://wisteria.static.jp/my_work/roaster/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >初期版を見る <span aria-hidden="true">↗</span></a
+              ></div>
+                  <div class="case-version-after"><span>AFTER / 公開用デモ</span>
+              <a
+                class="case-primary-cta"
+                href="demo/index.html"
+                rel="noopener noreferrer"
+                target="_blank"
+                ><span>完成サイトを見る</span
+                ><span aria-hidden="true">↗</span></a
+              ></div></div></div>
+              <a class="case-secondary-cta" href="#overview"
+                >制作内容を読む <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <p class="case-hero-hint">
+              完成サイトは別タブで開きます。こちらは制作解説ページです。
+            </p>
+          </div>
+          <aside
+            aria-label="ソースコードと画面素材による制作資料"
+            class="case-process-board"
+          >
+            <div class="case-board-top">
+              <span><i></i><i></i><i></i></span
+              ><strong>制作資料 / WORK IN PROGRESS</strong>
+            </div>
+            <div class="case-board-note">
+              <span>PROCESS / 01</span
+              ><strong>設計を、コードと画面で確認。</strong
+              ><small>制作物の実ファイルから抜粋した構成資料</small>
+            </div>
+            <div class="case-code-window">
+              <div class="case-code-caption">
+                <span>SOURCE EXCERPT</span><span>demo/css/style.css</span>
+              </div>
+              <pre><code>.featured-track {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 2px 4px 26px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-soft) transparent;</code></pre>
+            </div>
+            <div class="case-preview-row">
+              <div class="case-preview-thumb">
+                <img
+                  alt="商品一覧の画面"
+                  loading="eager"
+                  src="assets/catalog.webp"
+                />
+              </div>
+              <div class="case-preview-copy">
+                <span>OUTPUT / REFERENCE</span><strong>商品一覧の画面</strong
+                ><small>完成画面の一部を参考として掲載</small>
+              </div>
+            </div>
+            <p class="case-board-foot">
+              WORKFLOW / 制作工程<br />
+              初期制作 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 課題分析 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 再設計 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 機能実装 <span aria-hidden="true" style="padding:0 3px">→</span><wbr /> 検証・改善
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section aria-label="制作情報" class="info-strip">
+        <div>
+          <span class="micro">PROJECT</span><strong>架空店舗の自主制作</strong>
+        </div>
+        <div>
+          <span class="micro">ROLE</span
+          ><strong>企画・デザイン・実装・改善検討</strong>
+        </div>
+        <div>
+          <span class="micro">TECH</span
+          ><strong>HTML / CSS / JavaScript</strong>
+        </div>
+        <div>
+          <span class="micro">STATUS</span><strong>初期制作・公開用デモ</strong>
+        </div>
+      </section>
+      <section class="section container intro" id="overview">
+        <div class="section-index">01 <span>OVERVIEW</span></div>
+        <div class="intro-body">
+          <h2>授業で学んだFlexboxとGridを、実際のサイトで使い分ける。</h2>
+          <p>
+            豆の産地や香りを伝えるページを作った後、商品を選ぶ人の視点で見直すと、掲載数や比較情報、詳細を見る導線が不足していることに気づきました。そこでブランドの雰囲気を維持しながら、商品一覧・絞り込み・詳細表示を追加する改善を進めました。
+          </p>
+          <p><strong>使用ツール：</strong>Visual Studio Code（コーディング） / ブラウザ開発者ツール（表示・動作検証） / ChatGPT（商品データの整理・実装補助）</p>
+          <p><strong>制作時間：</strong>約25〜30時間（概算・初期制作から改修まで）</p>
+          <p><a class="case-secondary-cta case-requirements-link" href="requirements.pdf" target="_blank" rel="noopener noreferrer"><span class="case-requirements-label">要件定義書を見る（PDF）</span><span aria-hidden="true">↗</span></a></p>
+          <div class="notice">
+            <span class="notice-icon">i</span>
+            <p>架空店舗のコンセプトサイトです。</p>
+          </div>
+        </div>
+      </section>
+      <section class="section project-image-section">
+        <div class="container aster-visual-layout">
+          <div class="section-index">02 <span>VISUAL DESIGN</span></div>
+          <div class="aster-visual-content">
+            <div class="aster-visual-copy">
+              <h2>世界観をつくる<br /><em>静かな表現。</em></h2>
+              <p>
+                深いブラウン、クリーム色、柔らかな光。素材の温度感を伝えながら、装飾より写真と文字のバランスで印象を整えました。
+              </p>
+            </div>
+            <figure class="wide-screenshot aster-visual-figure">
+              <img
+                alt="ASTER ROASTERYの商品一覧。焙煎度のフィルターと商品カードを並べたデスクトップ画面"
+                loading="lazy"
+                src="assets/catalog.webp"
+              />
+              <figcaption class="screenshot-caption">
+                PRODUCT CATALOG <span>—</span> DESKTOP VIEW
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="section container challenge">
+        <div class="section-index">03 <span>ISSUE &amp; APPROACH</span></div>
+        <div class="challenge-content">
+          <h2>初期版で見つかった3つの課題。</h2>
+          <div class="issue-grid">
+            <article>
+              <span>01</span>
+              <h3>商品を比較しづらい</h3>
+              <p>
+                当初は3種類の商品紹介が中心。複数の豆を探し分ける一覧性が不足していました。
+              </p>
+              <p class="issue-answer">
+                改善： 全12種類の一覧と焙煎度フィルターを追加
+              </p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>詳しい情報が足りない</h3>
+              <p>
+                香りや世界観は伝わる一方、産地・内容量・価格のような選択材料がまとまっていませんでした。
+              </p>
+              <p class="issue-answer">改善： 共通の詳細モーダルへ情報を整理</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>更新箇所が分散する</h3>
+              <p>
+                別々の場所に商品情報を記載すると、価格や商品名の変更時に不整合が起きやすくなります。
+              </p>
+              <p class="issue-answer">
+                改善： 商品データを一元管理する構成へ変更
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section features">
+        <div class="container">
+          <div class="section-index">04 <span>FEATURES</span></div>
+          <h2>一覧・詳細・データ管理を、<br /><em>一つの体験に。</em></h2>
+          <div class="feature feature-left">
+            <div class="feature-shot feature-shot-phone">
+              <div
+                aria-label="おすすめ6種類の横スクロール表示を再現した構成イメージ"
+                class="carousel-concept"
+              >
+                <div class="concept-topline">
+                  <span>RECOMMENDED / 06 BEANS</span><span>01 — 06</span>
+                </div>
+                <div class="concept-cards">
+                  <article>
+                    <img
+                      alt="エチオピアのパッケージ"
+                      loading="lazy"
+                      src="demo/img/beans/ethiopia.webp"
+                    /><span>ETHIOPIA</span>
+                  </article>
+                  <article>
+                    <img
+                      alt="コロンビアのパッケージ"
+                      loading="lazy"
+                      src="demo/img/beans/colombia.webp"
+                    /><span>COLOMBIA</span>
+                  </article>
+                  <article>
+                    <img
+                      alt="ブラジルのパッケージ"
+                      loading="lazy"
+                      src="demo/img/beans/brazil.webp"
+                    /><span>BRAZIL</span>
+                  </article>
+                </div>
+                <p>
+                  ※ 横スナップ表示の構成イメージ。動作はデモで確認できます。
+                </p>
+              </div>
+            </div>
+            <div class="feature-copy">
+              <span class="number">04-1 / RECOMMENDED</span>
+              <h3>次が見える、<br />横スクロール。</h3>
+              <p>
+                おすすめ6種類を、次のカードが少し見える配置で紹介。CSSの<code>scroll-snap</code>を利用し、スワイプや矢印で1商品ずつ見られるようにしました。
+              </p>
+              <span class="detail-tag">CSS SCROLL SNAP</span
+              ><span class="detail-tag">RESPONSIVE</span>
+            </div>
+          </div>
+          <div class="feature feature-right">
+            <div class="feature-shot feature-shot-wide">
+              <img
+                alt="商品画像と産地・焙煎度・価格・風味の情報が左右2カラムに配置された詳細モーダル"
+                loading="lazy"
+                src="assets/modal.webp"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="number">04-2 / DETAILS</span>
+              <h3>情報は、<br />必要なときに深く。</h3>
+              <p>
+                一覧では商品名と特徴を中心に表示し、詳細は<code>&lt;dialog&gt;</code>で確認できる構成に。途中の検証で崩れが見つかったため、820px以下では縦並びにする設計へ修正しました。
+              </p>
+              <span class="detail-tag">DIALOG</span
+              ><span class="detail-tag">GRID</span>
+            </div>
+          </div>
+          <div class="feature feature-left feature-last">
+            <div class="feature-shot feature-shot-card">
+              <img
+                alt="スマートフォンで表示したASTER ROASTERYの商品一覧画面"
+                loading="lazy"
+                src="assets/mobile.webp"
+              />
+            </div>
+            <div class="feature-copy">
+              <span class="number">04-3 / DATA &amp; UPDATE</span>
+              <h3>表示の裏側も、<br />更新しやすく。</h3>
+              <p>
+                12種類の商品名・風味・価格などを<code>beans.js</code>で管理。おすすめ・全商品・モーダル・曜日別紹介で同じ商品データを参照し、内容の食い違いを減らしています。
+              </p>
+              <span class="detail-tag">JAVASCRIPT</span
+              ><span class="detail-tag">DATA STRUCTURE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section container build">
+        <div class="section-index">
+          05 <span>IMPLEMENTATION &amp; REVIEW</span>
+        </div>
+        <div class="build-main">
+          <h2>作って終わりにしない。<br /><em>確認して、直す。</em></h2>
+          <div class="build-columns">
+            <div>
+              <h3>実装で取り組んだこと</h3>
+              <ul>
+                <li>Flexbox・Gridの用途別の使い分け</li>
+                <li>複数の表示を共通データから生成する構造</li>
+                <li>商品フィルターとDOM操作</li>
+                <li>モーダルのレスポンシブ切り替え</li>
+                <li>曜日別おすすめと商品詳細の連携</li>
+              </ul>
+            </div>
+            <div>
+              <h3>検証・改善で意識したこと</h3>
+              <ul>
+                <li>画面幅を変えて表示の崩れを確認</li>
+                <li>閉じるボタンやEscキーによる操作</li>
+                <li>架空住所と実在地図の不一致を解消</li>
+                <li>「今日のおすすめ」と商品一覧の整合性</li>
+                <li>商品画像ラベルの質感など、残る課題の把握</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section container intro" id="learning" aria-labelledby="learning-title">
+        <div class="section-index">06 <span>LEARNING</span></div>
+        <div class="intro-body">
+          <p><strong>制作を通じて学んだこと</strong></p>
+          <h2 id="learning-title">情報の整理と更新性を考慮した設計</h2>
+          <p>FlexboxとGridの使い分けや、JavaScriptによる商品データの管理を通じて、表示内容とデータを分離する重要性を学びました。また、ブランドの世界観を維持しながら、利用者が商品を探し、比較しやすい情報設計を考える必要性を実感しました。</p>
+        </div>
+      </section>
+      <section class="closing">
+        <div class="container closing-inner">
+          <div>
+            <span class="eyebrow">SEE THE RESULT</span>
+            <h2>制作の過程を、<br /><em>実際の画面で。</em></h2>
+            <p>おすすめ6種類・全12種類の一覧・商品詳細を操作できます。</p>
+          </div>
+          <a
+            class="button button-light"
+            href="demo/index.html"
+            rel="noopener noreferrer"
+            target="_blank"
+            >作品を開く</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a href="#top">BACK TO TOP</a
+      ><span>ASTER ROASTERY · PERSONAL PROJECT</span
+      ><a href="../../index.html#works">ALL WORKS</a>
+    </footer>
+    <script defer="" src="../case-study-nav.js"></script>
+  </body>
+</html>

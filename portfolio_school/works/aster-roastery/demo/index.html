@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTER ROASTERY</title>
+    <meta
+      name="description"
+      content="ASTER ROASTERY は、豆の個性を引き出す焙煎と丁寧なカフェ体験を提供する小さなコーヒーロースターです。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- 質感調整レイヤー。コメントアウトすると前のデザインに戻せます -->
+    <link rel="stylesheet" href="css/polish.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">A</span>
+          <span class="brand-text">ASTER ROASTERY</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="global-nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="g-nav" id="global-nav" aria-label="メインナビゲーション">
+          <ul>
+            <li><a href="#top">TOP</a></li>
+            <li><a href="#concept">CONCEPT</a></li>
+            <li><a href="#products">PRODUCTS</a></li>
+            <li><a href="#shop">SHOP</a></li>
+            <li><a href="#today">TODAY'S</a></li>
+            <li><a href="#access">ACCESS</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-visual reveal">
+          <div class="hero-media">
+            <!-- 焙煎動画は素材が揃ったらここへ差し替えます。詳しくは VIDEO_GUIDE.md -->
+            <img
+              src="img/1.webp"
+              alt="コーヒー豆のあるカフェ"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="container hero-copy">
+            <p class="eyebrow">COFFEE, CRAFTED WITH INTENTION.</p>
+            <h1>
+              <span class="line">豆の個性を、</span>
+              <span class="line line-delay">引き出す焙煎</span>
+            </h1>
+            <p class="lead">最高の一杯のために、豆と向き合う</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="concept" class="section-padding">
+        <div class="container concept-grid">
+          <div class="concept-image reveal">
+            <img src="img/2.webp" alt="焙煎中のコーヒー豆" />
+          </div>
+
+          <div class="concept-copy reveal">
+            <p class="section-label">PHILOSOPHY</p>
+            <h2>焼きすぎない。</h2>
+            <p>
+              コーヒーには、産地や品種、精製方法によってそれぞれ異なる香りと味わいがあります。
+              私たちが大切にしているのは、焙煎によって味をつくり込むことではなく、
+              その豆がもともと持っている魅力を引き出すこと。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS: 横スナップのおすすめ + 全12種類の一覧 -->
+      <section id="products" class="products-section">
+        <div class="container">
+          <div class="products-copy reveal">
+            <p class="section-label">COFFEE BEANS</p>
+            <h2>今日の気分に、ちょうどいい一杯。</h2>
+            <p>
+              産地も、香りも、味わいもそれぞれ。<br />
+              お気に入りのコーヒーを見つけてみてください。
+            </p>
+          </div>
+
+          <div
+            class="products-featured reveal"
+            aria-labelledby="featured-heading"
+          >
+            <div class="products-group-header">
+              <div>
+                <span class="products-kicker">THE EDITOR'S PICKS</span>
+                <h3 id="featured-heading">
+                  RECOMMENDED <span>おすすめの6種類</span>
+                </h3>
+              </div>
+              <div class="products-carousel-controls">
+                <span
+                  id="featured-position"
+                  class="carousel-position"
+                  aria-live="off"
+                  >01 / 06</span
+                >
+                <button
+                  type="button"
+                  class="carousel-arrow"
+                  id="featured-prev"
+                  aria-label="前の商品へ"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  type="button"
+                  class="carousel-arrow"
+                  id="featured-next"
+                  aria-label="次の商品へ"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+            <p id="featured-instructions" class="products-hint">
+              左右にスワイプ、またはマウスドラッグで商品を見られます。
+            </p>
+            <div
+              id="featured-track"
+              class="featured-track"
+              tabindex="0"
+              aria-label="おすすめコーヒー豆6種類"
+              aria-describedby="featured-instructions"
+            ></div>
+          </div>
+
+          <!-- 縦長の商品一覧全体に reveal を付けると、モバイルで IntersectionObserver の
+               交差率条件を満たせず透明なままになるため、常時表示とする。 -->
+          <div
+            class="products-catalog"
+            aria-labelledby="catalog-heading"
+          >
+            <div class="products-group-header products-group-header--catalog">
+              <div>
+                <span class="products-kicker">FIND YOUR COFFEE</span>
+                <h3 id="catalog-heading">ALL BEANS <span>全12種類</span></h3>
+              </div>
+              <p class="products-count" id="products-count" aria-live="polite">
+                12種類の商品
+              </p>
+            </div>
+            <div
+              class="products-filters"
+              role="group"
+              aria-label="焙煎度で絞り込む"
+            >
+              <button
+                type="button"
+                class="filter-button is-active"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                すべて <span>12</span>
+              </button>
+              <button
+                type="button"
+                class="filter-button"
+                data-filter="light"
+                aria-pressed="false"
+              >
+                浅煎り <span>3</span>
+              </button>
+              <button
+                type="button"
+                class="filter-button"
+                data-filter="medium"
+                aria-pressed="false"
+              >
+                中煎り <span>4</span>
+              </button>
+              <button
+                type="button"
+                class="filter-button"
+                data-filter="medium-dark"
+                aria-pressed="false"
+              >
+                中深煎り <span>3</span>
+              </button>
+              <button
+                type="button"
+                class="filter-button"
+                data-filter="dark"
+                aria-pressed="false"
+              >
+                深煎り <span>2</span>
+              </button>
+            </div>
+            <div id="products-grid" class="products-grid"></div>
+          </div>
+          <p class="products-disclaimer">
+            ※
+            掲載している商品・価格・風味の評価は、ポートフォリオ用に設定した架空の情報です。
+          </p>
+          <noscript
+            ><p class="products-noscript">
+              商品一覧の表示にはJavaScriptが必要です。
+            </p></noscript
+          >
+        </div>
+      </section>
+
+      <section id="shop">
+        <div class="container shop-wrap reveal">
+          <div class="shop-copy">
+            <p class="section-label">SHOP</p>
+            <h2>コーヒーの香りがある場所。</h2>
+            <p>
+              店内では、その日のおすすめコーヒーと焼きたての豆をご用意しています。
+            </p>
+            <p>
+              豆を選ぶだけでも、一杯飲んで少し休むだけでも。どうぞ気軽にお立ち寄りください。
+            </p>
+          </div>
+
+          <div class="shop-visual">
+            <img src="img/3.webp" alt="カフェの店内の様子" />
+          </div>
+        </div>
+      </section>
+
+      <section id="today">
+        <div class="container today-grid">
+          <div class="today-image reveal">
+            <img src="img/4.webp" alt="おすすめコーヒーのイメージ" />
+          </div>
+
+          <div class="today-card reveal" aria-live="polite">
+            <p class="section-label">TODAY'S COFFEE</p>
+            <h2>今日のおすすめ</h2>
+            <div id="daily-menu" class="daily-menu"></div>
+            <div id="shop-status" class="shop-status"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="access">
+        <div class="container access-grid">
+          <div class="access-copy reveal">
+            <p class="section-label">VISIT US</p>
+            <h2>一杯のコーヒーを飲みに。</h2>
+            <div class="address-block">
+              <p class="shop-name">ASTER ROASTERY</p>
+              <p>架空店舗のため、所在地は設定していません。</p>
+              <p>営業時間の設定｜10:00 — 18:00</p>
+              <p class="access-notice">
+                ※ このサイトは自主制作の架空ブランドです。
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="access-poster reveal"
+            aria-label="ASTER ROASTERYのブランドメッセージ"
+          >
+            <span class="access-poster-kicker">EVERY CUP HAS A STORY.</span>
+            <span class="access-poster-mark" aria-hidden="true">A</span>
+            <span class="access-poster-line"
+              >Coffee, crafted<br />with intention.</span
+            >
+            <span class="access-poster-footer"
+              >ASTER ROASTERY — EST. IN IMAGINATION</span
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">ASTER ROASTERY</p>
+          <p class="footer-tag">Coffee crafted with intention.</p>
+        </div>
+
+        <p class="copyright">© ASTER ROASTERY <span id="year"></span></p>
+      </div>
+    </footer>
+
+    <!-- 商品詳細: ダイアログは1つだけ。選択商品の情報をJSで差し替える -->
+    <dialog
+      id="bean-dialog"
+      class="bean-dialog"
+      aria-labelledby="dialog-name"
+      aria-describedby="dialog-description"
+    >
+      <!-- 操作ボタンをGridの外に置く。スクロール中も閉じる操作をできるようにする -->
+      <div class="dialog-actions">
+        <button
+          type="button"
+          class="dialog-close"
+          id="dialog-close"
+          aria-label="商品詳細を閉じる"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="dialog-inner">
+        <div class="dialog-visual">
+          <img id="dialog-image" src="img/5.webp" alt="" />
+          <span id="dialog-roast" class="roast-chip dialog-roast">浅煎り</span>
+        </div>
+        <div class="dialog-content">
+          <p class="products-kicker">ASTER ROASTERY / COFFEE BEANS</p>
+          <h2 id="dialog-name">商品名</h2>
+          <p id="dialog-tagline" class="dialog-tagline"></p>
+          <p id="dialog-description" class="dialog-description"></p>
+          <dl class="dialog-specs">
+            <div>
+              <dt>産地・ブレンド</dt>
+              <dd id="dialog-origin"></dd>
+            </div>
+            <div>
+              <dt>焙煎度</dt>
+              <dd id="dialog-roast-text"></dd>
+            </div>
+            <div>
+              <dt>風味の目安</dt>
+              <dd id="dialog-flavor"></dd>
+            </div>
+            <div>
+              <dt>おすすめの抽出</dt>
+              <dd id="dialog-brew"></dd>
+            </div>
+            <div>
+              <dt>内容量</dt>
+              <dd id="dialog-weight"></dd>
+            </div>
+            <div>
+              <dt>参考価格（税込）</dt>
+              <dd id="dialog-price"></dd>
+            </div>
+          </dl>
+          <div class="dialog-taste" aria-label="味わいの目安（5段階）">
+            <h3>味わいのバランス</h3>
+            <div class="taste-row">
+              <label for="taste-acidity">酸味</label
+              ><progress id="taste-acidity" max="5" value="0"></progress
+              ><span id="taste-acidity-value"></span>
+            </div>
+            <div class="taste-row">
+              <label for="taste-bitterness">苦味</label
+              ><progress id="taste-bitterness" max="5" value="0"></progress
+              ><span id="taste-bitterness-value"></span>
+            </div>
+            <div class="taste-row">
+              <label for="taste-body">コク</label
+              ><progress id="taste-body" max="5" value="0"></progress
+              ><span id="taste-body-value"></span>
+            </div>
+          </div>
+          <p class="dialog-footnote">
+            ※ 商品情報・風味・価格は架空の設定です。販売機能はありません。
+          </p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="js/beans.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

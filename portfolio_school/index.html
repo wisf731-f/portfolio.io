@@ -1,0 +1,1114 @@
+<!doctype html>
+
+<html data-theme="classic" lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      content="SUGIYAMA YUJIのWeb制作ポートフォリオ。4つのWebサイト、広告デザイン、制作意図と改善の取り組みをCLASSIC／POPの2つの表現で紹介します。"
+      name="description"
+    />
+    <meta content="#0a1019" name="theme-color" />
+    <title>SUGIYAMA YUJI | Web Design Portfolio</title>
+    <link
+      href="assets/wolf-favicon.png"
+      rel="icon"
+      sizes="64x64"
+      type="image/png"
+    />
+    <link href="assets/wolf-touch-icon.png" rel="apple-touch-icon" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@400;500;600&amp;family=DotGothic16&amp;family=Press+Start+2P&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const preference = localStorage.getItem('portfolio-theme');
+        if (preference === 'pop' || preference === 'classic')
+          document.documentElement.dataset.theme = preference;
+      } catch (error) {
+        /* ローカルHTMLで保存できない場合も表示は継続 */
+      }
+    </script>
+    <!-- Decide before first paint so returning visitors never see the intro flash. -->
+    <script>
+      (() => {
+        try {
+          const storageKey = 'portfolio-intro-last-shown-v1';
+          const last = Number(localStorage.getItem(storageKey)) || 0;
+          const elapsed = Date.now() - last;
+          const reduced = window.matchMedia(
+            '(prefers-reduced-motion: reduce)',
+          ).matches;
+          if (
+            !reduced &&
+            (last === 0 || elapsed < 0 || elapsed >= 30 * 60 * 1000)
+          ) {
+            document.documentElement.dataset.intro = 'show';
+          }
+        } catch (_) {
+          // Disabled storage: show the introduction; it can always be skipped.
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            document.documentElement.dataset.intro = 'show';
+        }
+      })();
+    </script>
+    <!-- CSSはベース → 部品 → レスポンシブ・演出 → 最終文字組みの順で読み込む -->
+    <link href="css/core.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
+    <link href="css/responsive-and-opening.css" rel="stylesheet" />
+    <link href="css/editorial.css" rel="stylesheet" />
+    <link href="css/interests-slider.css" rel="stylesheet" />
+    <script defer="" src="js/main.js"></script>
+    <script defer src="js/opening.js"></script>
+    <script defer="" src="js/banner-gallery.js"></script>
+    <script defer="" src="js/works-carousel.js"></script>
+    <script defer src="js/interests-data.js"></script>
+    <script defer src="js/interests-slider.js"></script>
+  </head>
+  <body>
+    <!-- 固定ヘッダーではなく、文書先頭の静的要素をアンカー先にする -->
+    <div id="page-top" aria-hidden="true"></div>
+    <!-- Loaded only when the 30-minute intro gate permits it. -->
+    <div
+      class="opening-screen"
+      id="opening-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-label="オープニングアニメーション"
+      aria-hidden="true"
+    >
+      <img
+        class="opening-animation"
+        id="opening-animation"
+        data-src="assets/open2.webp"
+        alt=""
+        width="1280"
+        height="720"
+        decoding="async"
+      />
+      <button
+        class="opening-skip"
+        id="opening-skip"
+        type="button"
+        aria-label="オープニングをスキップしてサイトを表示"
+      >
+        SKIP <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <a class="skip-link" href="#content">本文へ移動</a>
+    <header class="site-header">
+      <div class="header-inner container">
+        <a aria-label="ポートフォリオのトップへ" class="brand" href="#page-top">
+          <span aria-hidden="true" class="brand-mark"
+            ><img
+              alt=""
+              class="brand-mark--classic"
+              src="assets/wolf-classic.webp" /><img
+              alt=""
+              class="brand-mark--pop"
+              src="assets/wolf-pop.webp"
+          /></span>
+          <span
+            >PORTFOLIO<span class="brand-period">.</span
+            ><small>DESIGN / CODE / IDEAS</small></span
+          >
+        </a>
+        <nav
+          aria-label="メインナビゲーション"
+          class="primary-nav"
+          id="primary-nav"
+        >
+          <a href="#works">WORKS</a>
+          <a href="#graphic">GRAPHIC</a>
+          <a href="#about">ABOUT</a>
+          <a href="#skills">SKILLS</a>
+          <a href="#archive">ARCHIVE</a>
+        </nav>
+        <div class="header-actions">
+          <div
+            aria-label="表示テーマ切り替え"
+            class="theme-control"
+            role="group"
+          >
+            <button
+              aria-pressed="true"
+              class="theme-choice"
+              data-theme-choice="classic"
+              type="button"
+            >
+              <span aria-hidden="true" class="mode-glyph">◐</span> CLASSIC
+            </button>
+            <button
+              aria-pressed="false"
+              class="theme-choice"
+              data-theme-choice="pop"
+              type="button"
+            >
+              <span aria-hidden="true" class="mode-glyph">✿</span> POP
+            </button>
+          </div>
+          <button
+            aria-controls="primary-nav"
+            aria-expanded="false"
+            aria-label="メニューを開く"
+            class="menu-button"
+            type="button"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content">
+      <section aria-labelledby="hero-heading" class="hero">
+        <div aria-hidden="true" class="hero-backdrop"></div>
+        <div class="hero-inner container">
+          <div class="hero-copy">
+            <span class="hero-eyebrow"
+              ><span aria-hidden="true" class="eyebrow-pip"></span> WEB DESIGN
+              &amp; FRONT-END PORTFOLIO</span
+            >
+            <h1 id="hero-heading">つくることで、<br />体験を少し豊かに。</h1>
+            <p class="hero-description">
+              見た目だけでなく、伝わり方や使いやすさも考える。<br
+                class="desktop-break"
+              />デザインと実装、改善のプロセスを大切にしています。
+            </p>
+          </div>
+        </div>
+        <!-- Decorative hero showcase: 8 items (4 sites + 4 banners), duplicated to loop seamlessly.
+             Content and navigation live below; these moving previews are intentionally aria-hidden. -->
+        <div aria-hidden="true" class="hero-showcase">
+          <div class="hero-showcase-track">
+          <div class="hero-showcase-group">
+            <figure class="hero-preview hero-preview--aster">
+              <img alt="" src="assets/aster-cover.webp" decoding="async" />
+              <figcaption>01 / ASTER</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--echoes">
+              <img alt="" src="assets/echoes-cover.webp" decoding="async" />
+              <figcaption>02 / ECHOES</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--donut">
+              <img alt="" src="works/felica-donut/demo/img/main-01.webp" decoding="async" />
+              <figcaption>03 / DONUT</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--resonance">
+              <img alt="" src="works/resonance/demo/assets/hero.webp" decoding="async" />
+              <figcaption>04 / RESONANCE</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-mellow">
+              <img alt="" src="assets/banners/mellow.webp" decoding="async" />
+              <figcaption>05 / MELLOW</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-echoes">
+              <img alt="" src="assets/banners/echoes.webp" decoding="async" />
+              <figcaption>06 / ECHOES BANNER</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-web-start">
+              <img alt="" src="assets/banners/web-start.webp" decoding="async" />
+              <figcaption>07 / WEB START</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-aster">
+              <img alt="" src="assets/banners/aster-coupon.webp" decoding="async" />
+              <figcaption>08 / ASTER COUPON</figcaption>
+            </figure>
+          </div>
+          <div class="hero-showcase-group" aria-hidden="true">
+            <figure class="hero-preview hero-preview--aster">
+              <img alt="" src="assets/aster-cover.webp" decoding="async" />
+              <figcaption>01 / ASTER</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--echoes">
+              <img alt="" src="assets/echoes-cover.webp" decoding="async" />
+              <figcaption>02 / ECHOES</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--donut">
+              <img alt="" src="works/felica-donut/demo/img/main-01.webp" decoding="async" />
+              <figcaption>03 / DONUT</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--resonance">
+              <img alt="" src="works/resonance/demo/assets/hero.webp" decoding="async" />
+              <figcaption>04 / RESONANCE</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-mellow">
+              <img alt="" src="assets/banners/mellow.webp" decoding="async" />
+              <figcaption>05 / MELLOW</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-echoes">
+              <img alt="" src="assets/banners/echoes.webp" decoding="async" />
+              <figcaption>06 / ECHOES BANNER</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-web-start">
+              <img alt="" src="assets/banners/web-start.webp" decoding="async" />
+              <figcaption>07 / WEB START</figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--banner-aster">
+              <img alt="" src="assets/banners/aster-coupon.webp" decoding="async" />
+              <figcaption>08 / ASTER COUPON</figcaption>
+            </figure>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-labelledby="works-title"
+        class="section works-section container"
+        id="works"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">01 / PROJECTS</p>
+            <h2 id="works-title">
+              SELECTED WORKS<span aria-hidden="true" class="heading-deco"
+                >✿</span
+              >
+            </h2>
+            <p class="section-description">
+              情報の伝え方や操作の流れを考えながら制作した4つのWebサイト。自主制作と、授業課題を発展させた作品を紹介します。
+            </p>
+          </div>
+          <span class="count-label">04 PROJECTS</span>
+        </div>
+        <div
+          aria-label="制作サイト4作品のカルーセル"
+          class="works-carousel"
+          data-works-carousel=""
+        >
+          <div class="works-toolbar">
+            <p class="works-help">
+              左右にスワイプ・ドラッグして作品を見る
+              <span aria-hidden="true">↔</span>
+            </p>
+            <div
+              class="works-carousel-controls"
+              data-carousel-controls=""
+              hidden=""
+            >
+              <span
+                aria-atomic="true"
+                aria-live="polite"
+                class="works-page"
+                data-carousel-page=""
+                >01 / 04</span
+              ><button
+                aria-controls="works-track"
+                aria-label="前の作品を見る"
+                class="works-arrow"
+                data-carousel-previous=""
+                type="button"
+              >
+                ←</button
+              ><button
+                aria-controls="works-track"
+                aria-label="次の作品を見る"
+                class="works-arrow"
+                data-carousel-next=""
+                type="button"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div
+            aria-label="制作サイト一覧。左右キーでも切り替えられます"
+            aria-roledescription="カルーセル"
+            class="works-grid works-track"
+            data-carousel-track=""
+            id="works-track"
+            role="region"
+            tabindex="0"
+          >
+            <article class="work-card" data-work="aster-roastery">
+              <a
+                aria-label="ASTER ROASTERYの制作紹介を見る"
+                class="work-media"
+                draggable="false"
+                href="works/aster-roastery/index.html"
+                ><img
+                  alt="コーヒーロースタリーの空間"
+                  class="work-cover--classic"
+                  draggable="false"
+                  loading="lazy"
+                  src="assets/aster-cover.webp"
+                /><img
+                  alt=""
+                  aria-hidden="true"
+                  class="work-cover--pop"
+                  draggable="false"
+                  loading="lazy"
+                  src="assets/pop-thumbnails/aster.webp"
+                /><span class="work-index">01</span></a
+              >
+              <div class="work-body">
+                <p class="work-meta">BRAND SITE / COFFEE ROASTERY</p>
+                <div class="work-name">
+                  <h3>ASTER ROASTERY</h3>
+                  <span>2026</span>
+                </div>
+                <p class="work-summary">
+                  商品の探しやすさ、詳細表示、情報更新のしやすさを意識して設計したロースタリーサイト。
+                </p>
+                <div class="tag-list">
+                  <span>HTML / CSS</span><span>JavaScript</span
+                  ><span>商品UI</span>
+                </div>
+                <div class="work-links">
+                  <a class="text-link work-case-cta" href="works/aster-roastery/index.html"
+                    >制作内容を見る <span aria-hidden="true">↗</span></a
+                  ><a
+                    class="text-link work-demo-link"
+                    href="works/aster-roastery/demo/index.html"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >完成サイトを見る</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="work-card" data-work="echoes">
+              <a
+                aria-label="ECHOESの制作紹介を見る"
+                class="work-media"
+                draggable="false"
+                href="works/echoes-case-study/index.html"
+                ><img
+                  alt="紫のライブ照明"
+                  class="work-cover--classic"
+                  draggable="false"
+                  loading="lazy"
+                  src="assets/echoes-cover.webp"
+                /><img
+                  alt=""
+                  aria-hidden="true"
+                  class="work-cover--pop"
+                  draggable="false"
+                  loading="lazy"
+                  src="assets/pop-thumbnails/echoes.webp"
+                /><span class="work-index">02</span></a
+              >
+              <div class="work-body">
+                <p class="work-meta">MOBILE-FIRST / EVENT GUIDE</p>
+                <div class="work-name">
+                  <h3>ECHOES</h3>
+                  <span>2026</span>
+                </div>
+                <p class="work-summary">
+                  出演者・タイムテーブル・会場案内を行き来しやすく整理した、音楽イベント向けガイドサイト。
+                </p>
+                <div class="tag-list">
+                  <span>HTML / CSS</span><span>JavaScript</span
+                  ><span>モバイルUI</span>
+                </div>
+                <div class="work-links">
+                  <a class="text-link work-case-cta" href="works/echoes-case-study/index.html"
+                    >制作内容を見る <span aria-hidden="true">↗</span></a
+                  ><a
+                    class="text-link work-demo-link"
+                    href="works/echoes-case-study/demo/index.html"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >完成サイトを見る</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="work-card" data-work="felica-donut">
+              <a
+                aria-label="Felica Donut &amp; Saladの制作紹介を見る"
+                class="work-media"
+                draggable="false"
+                href="works/felica-donut/index.html"
+                ><img
+                  alt="ドーナツショップの商品ビジュアル"
+                  class="work-cover--classic"
+                  draggable="false"
+                  loading="lazy"
+                  src="works/felica-donut/demo/img/main-01.webp"
+                /><img
+                  alt=""
+                  aria-hidden="true"
+                  class="work-cover--pop"
+                  draggable="false"
+                  loading="lazy"
+                  src="assets/pop-thumbnails/donut.webp"
+                /><span class="work-index">03</span></a
+              >
+              <div class="work-body">
+                <p class="work-meta">SCHOOL WORK / REFINED SITE</p>
+                <div class="work-name">
+                  <h3>Felica Donut &amp; Salad</h3>
+                  <span>2026</span>
+                </div>
+                <p class="work-summary">
+                  授業で制作した店舗サイトをベースに、写真の見せ方と情報の整理を見直したブラッシュアップ作品。
+                </p>
+                <div class="tag-list">
+                  <span>学校制作＋改修</span><span>HTML / CSS</span
+                  ><span>JavaScript</span>
+                </div>
+                <div class="work-links">
+                  <a class="text-link work-case-cta" href="works/felica-donut/index.html"
+                    >制作内容を見る <span aria-hidden="true">↗</span></a
+                  ><a
+                    class="text-link work-demo-link"
+                    href="works/felica-donut/demo/index.html"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >完成サイトを見る</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="work-card" data-work="resonance">
+              <a
+                aria-label="RESONANCEの制作紹介を見る"
+                class="work-media"
+                draggable="false"
+                href="works/resonance/index.html"
+                ><img
+                  alt="楽器ECサイトのギタービジュアル"
+                  class="work-cover--classic"
+                  draggable="false"
+                  loading="lazy"
+                  src="works/resonance/demo/assets/hero.webp"
+                /><img
+                  alt=""
+                  aria-hidden="true"
+                  class="work-cover--pop"
+                  draggable="false"
+                  loading="lazy"
+                  src="assets/pop-thumbnails/guitar.webp"
+                /><span class="work-index">04</span></a
+              >
+              <div class="work-body">
+                <p class="work-meta">CONCEPT EC / INSTRUMENTS</p>
+                <div class="work-name">
+                  <h3>RESONANCE</h3>
+                  <span>2026</span>
+                </div>
+                <p class="work-summary">
+                  カテゴリ検索やお気に入り、カート操作を備えた、楽器選びを体験できるコンセプトECサイト。
+                </p>
+                <div class="tag-list">
+                  <span>HTML / CSS</span><span>JavaScript</span
+                  ><span>ECデモ</span>
+                </div>
+                <div class="work-links">
+                  <a class="text-link work-case-cta" href="works/resonance/index.html"
+                    >制作内容を見る <span aria-hidden="true">↗</span></a
+                  ><a
+                    class="text-link work-demo-link"
+                    href="works/resonance/demo/index.html"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    >完成サイトを見る</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="works-footer">
+            <div
+              aria-label="表示する作品を選択"
+              class="works-progress"
+              data-carousel-dots=""
+            ></div>
+            <p class="works-footnote">
+              カードを選ぶと制作紹介へ、「完成サイトを見る」から実際のサイトへ移動します。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        aria-labelledby="graphic-title"
+        class="section graphic-section"
+        id="graphic"
+      >
+        <div class="container graphic-inner">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">02 / CREATIVE</p>
+              <h2 id="graphic-title">
+                GRAPHIC / BANNERS<span aria-hidden="true" class="heading-deco"
+                  >✦</span
+                >
+              </h2>
+              <p class="section-description">
+                商品紹介、イベント告知、講座募集、来店促進。目的と掲載媒体に合わせて構成した4点の広告デザインです。完成画像と編集過程、制作意図を掲載しています。
+              </p>
+            </div>
+            <span class="count-label">04 BANNERS</span>
+          </div>
+          <div class="banner-grid">
+            <article class="banner-card">
+              <button
+                aria-label="MELLOW DONUTSの完成画像を拡大表示"
+                class="banner-preview banner-preview--mellow"
+                data-banner-full="mellow"
+                type="button"
+              >
+                <img
+                  alt="いちごミルク・グレーズの新商品広告。ピンクのドーナツを大きく配置したデザイン"
+                  loading="lazy"
+                  src="assets/banners/mellow.webp"
+                /><span aria-hidden="true" class="banner-zoom"
+                  >完成画像を拡大</span
+                >
+              </button>
+              <div class="banner-details">
+                <div class="banner-header">
+                  <span class="banner-number">01 / PRODUCT</span
+                  ><span class="banner-format">1:1</span>
+                </div>
+                <h3>MELLOW DONUTS</h3>
+                <p>
+                  新商品の魅力を伝えるSNS広告。いちごの色と商品の質感を中心に表現。
+                </p>
+                <div class="banner-tags">
+                  <span>商品認知</span><span>Instagram想定</span
+                  ><span>1080 × 1080</span>
+                </div>
+                <div class="banner-card-actions">
+                  <button
+                    class="banner-open"
+                    data-banner="mellow"
+                    type="button"
+                  >
+                    作品の詳細を見る
+                  </button>
+                  <button
+                    class="banner-full-open"
+                    data-banner-full="mellow"
+                    type="button"
+                  >
+                    完成画像を拡大
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="banner-card">
+              <button
+                aria-label="ECHOES 2026の完成画像を拡大表示"
+                class="banner-preview banner-preview--echoes"
+                data-banner-full="echoes"
+                type="button"
+              >
+                <img
+                  alt="紫とピンクのライブ照明を背景にしたECHOES 2026のイベント広告"
+                  loading="lazy"
+                  src="assets/banners/echoes.webp"
+                /><span aria-hidden="true" class="banner-zoom"
+                  >完成画像を拡大</span
+                >
+              </button>
+              <div class="banner-details">
+                <div class="banner-header">
+                  <span class="banner-number">02 / EVENT</span
+                  ><span class="banner-format">1.91:1</span>
+                </div>
+                <h3>ECHOES 2026</h3>
+                <p>ライブの熱量と開催日時などの情報を両立させたイベント告知バナー。</p>
+                <div class="banner-tags">
+                  <span>イベント告知</span><span>Web広告想定</span
+                  ><span>1200 × 628</span>
+                </div>
+                <div class="banner-card-actions">
+                  <button
+                    class="banner-open"
+                    data-banner="echoes"
+                    type="button"
+                  >
+                    作品の詳細を見る
+                  </button>
+                  <button
+                    class="banner-full-open"
+                    data-banner-full="echoes"
+                    type="button"
+                  >
+                    完成画像を拡大
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="banner-card">
+              <button
+                aria-label="WEB START LABの完成画像を拡大表示"
+                class="banner-preview banner-preview--web"
+                data-banner-full="web-start"
+                type="button"
+              >
+                <img
+                  alt="ミントグリーンの背景に初心者歓迎・参加無料を強調したWeb制作講座の広告"
+                  loading="lazy"
+                  src="assets/banners/web-start.webp"
+                /><span aria-hidden="true" class="banner-zoom"
+                  >完成画像を拡大</span
+                >
+              </button>
+              <div class="banner-details">
+                <div class="banner-header">
+                  <span class="banner-number">03 / EDUCATION</span
+                  ><span class="banner-format">1.91:1</span>
+                </div>
+                <h3>WEB START LAB</h3>
+                <p>
+                  初心者が内容と参加条件を素早く理解できるようにした募集広告。
+                </p>
+                <div class="banner-tags">
+                  <span>講座参加募集</span><span>Web広告想定</span
+                  ><span>1200 × 628</span>
+                </div>
+                <div class="banner-card-actions">
+                  <button
+                    class="banner-open"
+                    data-banner="web-start"
+                    type="button"
+                  >
+                    作品の詳細を見る
+                  </button>
+                  <button
+                    class="banner-full-open"
+                    data-banner-full="web-start"
+                    type="button"
+                  >
+                    完成画像を拡大
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="banner-card">
+              <button
+                aria-label="ASTER ROASTERYの完成画像を拡大表示"
+                class="banner-preview banner-preview--coupon"
+                data-banner-full="aster-coupon"
+                type="button"
+              >
+                <img
+                  alt="コーヒー写真と100円OFFクーポンを組み合わせた縦長のASTER ROASTERY広告"
+                  loading="lazy"
+                  src="assets/banners/aster-coupon.webp"
+                /><span aria-hidden="true" class="banner-zoom"
+                  >完成画像を拡大</span
+                >
+              </button>
+              <div class="banner-details">
+                <div class="banner-header">
+                  <span class="banner-number">04 / COUPON</span
+                  ><span class="banner-format">9:16</span>
+                </div>
+                <h3>ASTER ROASTERY</h3>
+                <p>
+                  ブランドの落ち着いた印象を維持しつつ、割引と利用条件を伝える来店促進案。
+                </p>
+                <div class="banner-tags">
+                  <span>来店促進</span><span>ストーリーズ想定</span
+                  ><span>1080 × 1920</span>
+                </div>
+                <div class="banner-card-actions">
+                  <button
+                    class="banner-open"
+                    data-banner="aster-coupon"
+                    type="button"
+                  >
+                    作品の詳細を見る
+                  </button>
+                  <button
+                    class="banner-full-open"
+                    data-banner-full="aster-coupon"
+                    type="button"
+                  >
+                    完成画像を拡大
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="graphic-disclaimer">
+            ※自主制作の架空広告です。ビジュアルの一部に生成AIを使用し、レイアウト・文字・色調などを調整しています。
+          </p>
+
+          <dialog
+            aria-describedby="banner-dialog-description"
+            aria-labelledby="banner-dialog-title"
+            class="banner-dialog"
+            id="banner-dialog"
+          >
+            <div class="banner-dialog-panel">
+              <header class="banner-dialog-top">
+                <div>
+                  <p class="banner-dialog-kicker">GRAPHIC / CREATIVE</p>
+                  <h3 id="banner-dialog-title">BANNER</h3>
+                  <p
+                    class="banner-dialog-subtitle"
+                    id="banner-dialog-description"
+                  >
+                    自主制作の広告作品
+                  </p>
+                </div>
+                <button
+                  aria-label="作品の詳細を閉じる"
+                  class="banner-close"
+                  id="banner-close"
+                  type="button"
+                >
+                  閉じる <span aria-hidden="true">×</span>
+                </button>
+              </header>
+              <div class="banner-dialog-layout">
+                <figure class="banner-dialog-media">
+                  <img
+                    alt=""
+                    id="banner-dialog-image"
+                    src="assets/banners/mellow.webp"
+                  />
+                  <figcaption id="banner-dialog-image-note">
+                    完成画像
+                  </figcaption>
+                </figure>
+                <div class="banner-dialog-info">
+                  <section
+                    aria-labelledby="banner-objective-heading"
+                    class="banner-info-group"
+                  >
+                    <h4 id="banner-objective-heading">制作目的</h4>
+                    <p id="banner-dialog-objective"></p>
+                  </section>
+                  <section
+                    aria-labelledby="banner-intent-heading"
+                    class="banner-info-group"
+                  >
+                    <h4 id="banner-intent-heading">デザインの狙い</h4>
+                    <p id="banner-dialog-intent"></p>
+                  </section>
+                  <section
+                    aria-labelledby="banner-scope-heading"
+                    class="banner-info-group"
+                  >
+                    <h4 id="banner-scope-heading">使用ツール</h4>
+                    <p id="banner-dialog-scope"></p>
+                  </section>
+                  <details class="banner-brief" id="banner-dialog-brief">
+                    <summary>設定した制作要件を見る</summary>
+                    <dl class="banner-brief-list">
+                      <div>
+                        <dt>想定する対象</dt>
+                        <dd id="banner-dialog-target"></dd>
+                      </div>
+                      <div>
+                        <dt>伝えたいこと</dt>
+                        <dd id="banner-dialog-message"></dd>
+                      </div>
+                      <div>
+                        <dt>媒体・条件</dt>
+                        <dd id="banner-dialog-conditions"></dd>
+                      </div>
+                    </dl>
+                    <p class="banner-brief-note">
+                      ※ポートフォリオ制作のために設定した要件です。
+                    </p>
+                  </details>
+                  <details
+                    class="banner-process"
+                    hidden=""
+                    id="banner-dialog-process"
+                  >
+                    <summary>制作時の編集画面を見る</summary>
+                    <figure>
+                      <a
+                        href="#"
+                        id="banner-dialog-process-link"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <img
+                          alt=""
+                          id="banner-dialog-process-image"
+                          loading="lazy"
+                        />
+                      </a>
+                      <figcaption
+                        id="banner-dialog-process-caption"
+                      ></figcaption>
+                    </figure>
+                  </details>
+                  <div class="banner-dialog-actions">
+                    <a
+                      class="banner-download"
+                      download=""
+                      href="assets/banners/mellow.png"
+                      id="banner-dialog-download"
+                      >完成画像（PNG）をダウンロード</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </dialog>
+          <dialog
+            class="banner-full-dialog"
+            id="banner-full-dialog"
+            aria-labelledby="banner-full-title"
+          >
+            <div class="banner-full-content">
+              <div class="banner-full-toolbar">
+                <p id="banner-full-title">完成画像</p>
+                <button
+                  class="banner-full-close"
+                  id="banner-full-close"
+                  type="button"
+                  aria-label="拡大画像を閉じる"
+                >
+                  閉じる <span aria-hidden="true">×</span>
+                </button>
+              </div>
+              <img id="banner-full-image" alt="" />
+            </div>
+          </dialog>
+        </div>
+      </section>
+      <section
+        aria-labelledby="about-title"
+        class="section about-section container"
+        id="about"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">03 / BACKGROUND</p>
+            <h2 id="about-title">
+              ABOUT<span aria-hidden="true" class="heading-deco">♡</span>
+            </h2>
+          </div>
+        </div>
+        <div class="about-layout">
+          <div class="about-visual about-portrait-panel">
+            <div class="about-portrait about-portrait--classic">
+              <img
+                alt="ギターを手にした人物のモノクロ線画"
+                loading="lazy"
+                src="assets/profile-classic.png"
+              /><span class="portrait-caption"
+                >CLASSIC / MUSIC &amp; CREATIVITY</span
+              >
+            </div>
+            <div class="about-portrait about-portrait--pop">
+              <img
+                alt="ヘッドホンを着けてパソコンで作業するドット絵キャラクター"
+                loading="lazy"
+                src="assets/profile-pop.png"
+              /><span class="portrait-caption">POP / PLAYFUL CREATION</span>
+            </div>
+          </div>
+          <div class="about-content">
+            <p class="about-name">SUGIYAMA YUJI</p>
+            <h3>つくることと、<br />良くしていくこと。</h3>
+            <p>
+              製造現場で約15年間、品質の維持や工程改善、作業手順の共有に取り組んできました。仕様や条件が変わるなかで、全体の流れを理解し、問題の原因を考えて調整することを大切にしてきました。
+            </p>
+            <p>
+              2026年6月からフェリカテクニカルアカデミーでWebサイト制作を学び、HTML・CSS・JavaScriptを使った制作に取り組んでいます。前職で培った改善の視点を、情報の伝え方や使いやすさにも生かしていきたいと考えています。
+            </p>
+            <p>
+              音楽とコーヒーが好きで、学生時代からバンド活動も続けています。
+            </p>
+            <div class="about-highlights">
+              <span>QUALITY</span><span>COMMUNICATION</span
+              ><span>IMPROVEMENT</span>
+            </div>
+          </div>
+        </div>
+        <div class="career-vision" aria-labelledby="career-vision-title">
+          <div class="career-vision-heading">
+            <p class="section-kicker">CAREER VISION / 入社後の目標</p>
+            <h3 id="career-vision-title">制作の現場から、次の役割へ。</h3>
+          </div>
+          <ol class="career-timeline">
+            <li>
+              <span class="career-time">6 MONTHS</span>
+              <div><h4>現場を理解し、早期の独り立ちへ</h4><p>制作フローや品質基準を身につけ、周囲と連携しながら、担当業務を一人で進められる状態を目指します。</p></div>
+            </li>
+            <li>
+              <span class="career-time">1 YEAR</span>
+              <div><h4>制作を任せてもらえる人材へ</h4><p>要件や制作意図を理解し、デザインから実装まで、任された範囲の制作を主体的に進められるようになりたいと考えています。</p></div>
+            </li>
+            <li>
+              <span class="career-time">3 YEARS</span>
+              <div><h4>ディレクションを担える人材へ</h4><p>制作経験と現場理解を土台に、案件の進行や関係者との調整も担い、小規模案件を主担当として進められるWebディレクターを目指します。</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section aria-labelledby="skills-title" class="section skills-section container" id="skills">
+<div class="section-heading">
+<div>
+<p class="section-kicker">04 / TOOLKIT</p>
+<h2 id="skills-title">
+              SKILLS<span aria-hidden="true" class="heading-deco">✧</span>
+</h2>
+<p class="section-description">
+              実際の制作や学習で使用している技術・ツールをまとめています。
+            </p>
+</div>
+</div>
+<div class="skills-grid">
+<div class="skill">
+<span class="skill-symbol html-symbol">&lt;/&gt;</span><strong>HTML / CSS</strong><small>構造・レイアウト・レスポンシブ</small>
+<ul class="skill-points"><li>セマンティックHTMLと見出し階層の設計</li><li>Flexbox・Gridの使い分け</li><li>メディアクエリ・clamp()による可変レイアウト</li><li>aspect-ratioと画像の表示調整</li></ul></div>
+<div class="skill">
+<span class="skill-symbol js-symbol">JS</span><strong>JavaScript/jQuery</strong><small>DOM操作・基本的なUI実装</small>
+<ul class="skill-points"><li>DOM操作・イベント処理</li><li>タブ・モーダル・カルーセルのUI実装</li><li>商品一覧の検索・絞り込み</li><li>Ajaxでのファイル操作</li></ul></div>
+<div class="skill">
+<span class="skill-symbol design-symbol">Ps</span><strong>Photoshop</strong><small>画像編集・デザイン素材</small>
+<ul class="skill-points"><li>写真の明るさ・色調の補正</li><li>画像の切り抜き・加工</li><li>Web用画像の書き出し</li></ul></div>
+<div class="skill">
+<span class="skill-symbol ai-symbol">Ai</span><strong>Illustrator</strong><small>ベクター素材・グラフィック</small>
+<ul class="skill-points"><li>文字組み・図形・曲線の構成</li><li>バナー用グラフィックの制作</li><li>ベクターデータの編集</li></ul></div>
+<div class="skill">
+<span class="skill-symbol figma-symbol">F</span><strong>Figma</strong><small>画面設計・デザイン</small>
+<ul class="skill-points"><li>ワイヤーフレームの検討</li><li>画面構成・余白・配置の検討</li></ul></div>
+<div class="skill">
+<span class="skill-symbol wp-symbol">W</span><strong>WordPress</strong><small>静的サイト移植を学習中</small>
+<ul class="skill-points"><li>テンプレートタグを使用し、データを動的なデータに置き換える</li><li>WordPressを本番環境にデプロイ</li><li>投稿データと固定ページデータの使い分け</li></ul></div>
+<div class="skill">
+<span aria-hidden="true" class="skill-symbol php-symbol">PHP</span><strong>PHP</strong><small>サーバーサイド処理・データベース（基礎）</small>
+<ul class="skill-points"><li>XAMPP・MAMPによるローカル開発環境の構築</li><li>GET・POSTを使ったデータの送受信</li><li>データベースへの接続、データの登録・検索</li><li><code>include</code>による共通パーツの管理</li></ul></div>
+<div class="skill">
+<span aria-hidden="true" class="skill-symbol sass-symbol">Sass</span><strong>Sass</strong><small>スタイルの分割・共通化（基礎）</small>
+<ul class="skill-points"><li><code>@use</code>を使ったファイルの分割・管理</li><li>変数・条件分岐（<code>@if</code>）の使用</li><li><code>@mixin</code>を使ったメディアクエリの共通化</li><li>コンパイラによるCSSへの変換</li></ul></div>
+<div class="skill">
+<span aria-hidden="true" class="skill-symbol git-symbol">Git</span><strong>Git / GitHub</strong><small>バージョン管理（基礎）</small>
+<ul class="skill-points"><li>Gitの基本設定とリポジトリの作成</li><li>GitHubとの連携・ローカルへのクローン</li><li>ブランチモデルに沿ったバージョン管理</li></ul></div>
+</div>
+<!-- SKILLS extension: the original nine technical cards remain unchanged.
+     These two panels use the same three-column layout as HOW I WORK. -->
+<div class="skills-summary skills-related" aria-labelledby="ai-utilization-title">
+  <p class="section-kicker">AI UTILIZATION</p>
+  <h3 id="ai-utilization-title">生成AI活用・制作ワークフロー</h3>
+  <div class="skills-summary-item">
+    <strong>01 / Prompt Design</strong>
+    <p>目的・要件・制約・品質基準を整理し、制作意図が伝わる指示を設計しています。</p>
+  </div>
+  <div class="skills-summary-item">
+    <strong>02 / AI Workflow</strong>
+    <p>ChatGPT・Codex・Workを、企画・素材制作・実装支援・検証などの目的に応じて使い分けています。</p>
+  </div>
+  <div class="skills-summary-item">
+    <strong>03 / Quality Control</strong>
+    <p>生成結果をそのまま採用せず、表現・コード・動作を確認し、必要に応じて修正しています。</p>
+  </div>
+</div>
+<div class="skills-summary skills-related" aria-labelledby="web-marketing-title">
+  <p class="section-kicker">WEB MARKETING / KNOWLEDGE</p>
+  <h3 id="web-marketing-title">Web広告・アクセス解析・SEO / MEO</h3>
+  <div class="skills-summary-item">
+    <strong>01 / Web Advertising</strong>
+    <p>Google広告のキーワード選定、ターゲティング、予算配分や改善施策の考え方を学んでいます。</p>
+  </div>
+  <div class="skills-summary-item">
+    <strong>02 / Analytics</strong>
+    <p>Google Analytics・Search Consoleの画面閲覧経験があり、効果測定と改善の基礎を学んでいます。</p>
+  </div>
+  <div class="skills-summary-item">
+    <strong>03 / SEO・MEO</strong>
+    <p>SEO・MEOの基礎知識を持ち、検索から来店・問い合わせまでの導線設計にも関心があります。</p>
+  </div>
+</div>
+<div aria-label="制作で大切にしていること" class="skills-summary skills-summary--how-i-work"><p class="section-kicker">HOW I WORK</p><h3>技術を組み合わせて、伝わる形に。</h3><div class="skills-summary-item"><strong>HTML / CSS</strong><p>文書の構造からレスポンシブな表示まで、一貫して組み立てることを意識しています。</p></div><div class="skills-summary-item"><strong>JavaScript</strong><p>動きを加えること自体よりも、操作の反応や情報の探しやすさを大切にしています。</p></div><div class="skills-summary-item"><strong>Design / Creative Tools</strong><p>写真・文字・余白の優先順位を考え、目的に合わせた見せ方を検討しています。</p></div></div></section>
+      <!-- SKILLSの直後。技術・職歴とは区別した個人的な興味のセクションです。 -->
+      <section class="section interests-section" id="interests" aria-labelledby="interests-title">
+        <div class="container section-heading">
+          <div>
+            <p class="section-kicker">05 / PERSONAL</p>
+            <h2 id="interests-title">
+              <span class="interests-heading-copy--classic">INTERESTS</span><span class="interests-heading-copy--pop">FAVORITES</span>
+              <span aria-hidden="true" class="heading-deco">✿</span>
+            </h2>
+            <p class="section-description">制作の外側にある、好きなことや大切にしている時間を紹介します。</p>
+          </div>
+          <span class="count-label"><span class="interests-heading-copy--classic">08 INTERESTS</span><span class="interests-heading-copy--pop">08 FAVORITES</span></span>
+        </div>
+        <div class="interest-carousel" id="interests-carousel" aria-label="趣味の無限カードスライダー">
+          <div class="interest-carousel__ornaments" aria-hidden="true">
+            <span class="interest-cloud interest-cloud--a"></span>
+            <span class="interest-cloud interest-cloud--b"></span>
+            <span class="interest-cloud interest-cloud--c"></span>
+            <span class="interest-deco interest-deco--a">✦</span>
+            <span class="interest-deco interest-deco--b">✿</span>
+            <span class="interest-deco interest-deco--c">✧</span>
+            <span class="interest-deco interest-deco--d">✿</span>
+          </div>
+          <div class="interest-viewport">
+            <div class="interest-stage" role="group" aria-roledescription="カルーセル" aria-label="左右にスワイプ・ドラッグして趣味を切り替え"></div>
+          </div>
+          <div class="interest-carousel__footer">
+            <div class="interest-carousel__info" aria-atomic="true">
+              <span class="interest-carousel__meta" id="interest-selected-category">COFFEE</span>
+              <strong class="interest-carousel__selected-title" id="interest-selected-title">コーヒーのハンドドリップ</strong>
+              <p class="interest-carousel__selected-description" id="interest-selected-description">豆や抽出の違いを試しながら、ゆっくり淹れる時間が好きです。</p>
+            </div>
+            <div class="interest-carousel__controls" role="group" aria-label="趣味カードの切り替え">
+              <button class="interest-carousel__arrow" type="button" data-interest-prev aria-label="前の趣味">←</button>
+              <span class="interest-carousel__counter" id="interest-selected-count" aria-hidden="true">01 / 08</span>
+              <button class="interest-carousel__arrow" type="button" data-interest-next aria-label="次の趣味">→</button>
+            </div>
+            <p class="interest-carousel__hint">↔ DRAG / SWIPE / ARROW KEYS</p>
+          </div>
+          <p class="interest-carousel__sr" id="interest-live-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </section>
+      <section
+        aria-labelledby="archive-title"
+        class="section archive-section"
+        id="archive"
+      >
+        <div class="container archive-panel">
+          <div>
+            <p class="section-kicker">06 / LEARNING ARCHIVE</p>
+            <h2 id="archive-title">学習の記録</h2>
+            <p>
+              授業で制作したサイトや演習を記録しています。自主制作の作品とは分けて、学習の過程と取り組んだ内容を紹介します。
+            </p>
+          </div>
+          <a
+            class="secondary-button"
+            href="https://wisteria.static.jp/my_work/"
+            rel="noopener noreferrer"
+            target="_blank"
+            >学校の制作物一覧を見る</a
+          >
+        </div>
+      </section>
+      <section
+        aria-labelledby="contact-title"
+        class="section contact-section container"
+        id="contact"
+      >
+        <p class="section-kicker">07 / CONTACT</p>
+        <h2 id="contact-title">
+          LET'S CONNECT<span aria-hidden="true" class="heading-deco">✿</span>
+        </h2>
+        <p>
+          Web制作の仕事に携わる機会を探しています。<br>作品やこれまでの経験について、ぜひお話しできればうれしいです。
+        </p>
+        <a class="contact-email" href="mailto:sugiyama0963@gmail.com"
+          >sugiyama0963@gmail.com</a
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <img
+        alt=""
+        aria-hidden="true"
+        class="pop-only footer-flower"
+        src="assets/pop-flower.png"
+      />
+      <div class="container footer-inner">
+        <div class="footer-brand">SUGIYAMA YUJI<span> — PORTFOLIO</span></div>
+        <a href="#page-top">ページ上部へ戻る</a>
+      </div>
+    </footer>
+  </body>
+</html>

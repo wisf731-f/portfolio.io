@@ -1,0 +1,607 @@
+/* TYPE READABILITY (2026-11-05): Four-site portfolio demo typography.
+   Supporting labels have a 15px floor; body text and hierarchy scale gently
+   with viewport width. Do not shrink only mobile text below 15px. */
+/* ASTER ROASTERY — visual polish overrides */
+/* =========================================================
+  VISUAL POLISH 2026-10 — 静かなリッチさ / EDITORIAL ROASTERY
+  前のスタイルを保持したまま、全体の質感だけを上書きするレイヤー。
+  動画を受け取ったら hero-media の img を video に置き換える。
+========================================================= */
+:root {
+  --color-bg: #f3eee6;
+  --color-bg-strong: #1e1714;
+  --color-surface: #faf7f2;
+  --color-surface-soft: #ede5db;
+  --color-text: #201711;
+  --color-text-soft: #65574d;
+  --color-accent: #865239;
+  --color-accent-soft: #9c7057;
+  --color-line: rgba(54, 34, 22, 0.17);
+  --color-gold: #c9a879;
+  --space-section: clamp(88px, 10vw, 148px);
+}
+html {
+  scroll-padding-top: 82px;
+}
+body {
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: #c9a879;
+  color: #24170f;
+}
+.container {
+  max-width: 1200px;
+  width: min(1200px, calc(100% - clamp(36px, 7vw, 100px)));
+}
+.section-label,
+.eyebrow {
+  font-size: clamp(15px, 1.15vw, 17px);
+  letter-spacing: 0.24em;
+  font-weight: 600;
+}
+h1,
+h2,
+h3 {
+  text-wrap: pretty;
+}
+h2:not(.dialog-content h2) {
+  font-family: 'Noto Serif JP', 'Yu Mincho', serif;
+  letter-spacing: -0.07em;
+  font-size: clamp(1.95rem, 3.2vw, 3rem);
+  line-height: 1.4;
+  font-weight: 500;
+}
+p {
+  line-height: 1.95;
+}
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid #b77a53;
+  outline-offset: 4px;
+}
+
+/* Header: 細い線と背景の透過で質感を作る */
+header {
+  background: rgba(26, 20, 17, 0.93);
+  border-bottom-color: rgba(231, 210, 182, 0.12);
+}
+.header-inner {
+  min-height: 76px;
+}
+.brand {
+  letter-spacing: 0.25em;
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+.g-nav a {
+  font-size: clamp(15px, 1.15vw, 17px);
+  letter-spacing: 0.17em;
+}
+
+/* Hero: 動画に差し替えても静止画と同じ見え方を保つ */
+.hero {
+  padding-bottom: var(--space-section);
+  width: 100%;
+  margin: 0;
+}
+.hero-visual {
+  min-height: 630px;
+  height: min(82svh, 840px);
+  position: relative;
+  isolation: isolate;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-media > :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  display: block;
+}
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(13, 10, 7, 0.77) 0%,
+      rgba(19, 12, 9, 0.48) 41%,
+      rgba(18, 12, 9, 0.12) 100%
+    ),
+    linear-gradient(0deg, rgba(20, 12, 8, 0.2), transparent 38%);
+}
+.hero-copy {
+  z-index: 2;
+  width: min(1200px, calc(100% - clamp(36px, 7vw, 100px)));
+  max-width: 1200px;
+  animation: heroFade 1.2s ease-out forwards 0.1s;
+}
+.hero-copy h1 {
+  font-family: 'Noto Serif JP', 'Yu Mincho', serif;
+  font-size: clamp(2.8rem, 5.1vw, 5.7rem);
+  line-height: 1.46;
+  font-weight: 500;
+  letter-spacing: -0.085em;
+  margin-bottom: 24px;
+  text-shadow: 0 3px 28px rgba(0, 0, 0, 0.28);
+}
+.hero-copy .eyebrow {
+  letter-spacing: 0.28em;
+  color: #e1bf8d;
+  margin-bottom: 25px;
+}
+.hero-copy .line {
+  animation-duration: 0.9s;
+}
+.hero-copy .lead {
+  font-size: clamp(16px, 1.2vw, 1.06rem);
+  letter-spacing: 0.09em;
+  color: #f2eae1;
+}
+
+/* Concept: 写真と文字の余白を整理 */
+.concept-grid,
+.today-grid {
+  gap: clamp(44px, 7vw, 104px);
+}
+.concept-image img,
+.today-image img,
+.shop-visual img {
+  border-radius: 3px;
+  box-shadow: none;
+  min-height: 420px;
+  object-fit: cover;
+}
+.concept-copy {
+  max-width: 490px;
+}
+.concept-copy p:not(.section-label) {
+  color: var(--color-text-soft);
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 2.35;
+}
+
+/* Product zone: 色面の差でメリハリ、カードは繊細な線でまとめる */
+.products-section {
+  background: #eae1d5;
+  padding: clamp(85px, 9vw, 128px) 0 clamp(100px, 11vw, 150px);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+.products-copy {
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+.products-copy > p:not(.section-label) {
+  color: var(--color-text-soft);
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 2.15;
+}
+.products-featured {
+  margin-bottom: clamp(75px, 8vw, 126px);
+}
+.products-group-header h3 {
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+.products-group-header h3 span {
+  font-size: clamp(15px, 1.15vw, 17px);
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+.products-kicker {
+  font-size: clamp(15px, 1.15vw, 17px);
+  letter-spacing: 0.23em;
+}
+.products-hint {
+  font-size: clamp(16px, 1.2vw, 18px);
+  margin-bottom: 22px;
+}
+.featured-track {
+  gap: 19px;
+  padding-bottom: 28px;
+}
+.bean-card {
+  border: 1px solid rgba(65, 44, 28, 0.13);
+  border-radius: 4px;
+  background: #f9f5ee;
+  box-shadow: 0 8px 26px rgba(28, 18, 11, 0.06);
+}
+.bean-photo-button {
+  background: #ddcbb5;
+}
+.bean-photo-button img {
+  filter: saturate(0.84) contrast(1.03) sepia(0.025);
+}
+.bean-photo-callout {
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 13px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  background: rgba(24, 18, 14, 0.87);
+  letter-spacing: 0.14em;
+}
+.bean-card-info {
+  padding: 22px 22px 23px;
+}
+.bean-name {
+  font-weight: 600;
+  font-size: clamp(1.36rem, 2vw, 1.75rem);
+}
+.bean-tagline {
+  font-size: clamp(16px, 1.2vw, 18px);
+}
+.bean-flavors {
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+.bean-card-bottom {
+  border-top-color: rgba(65, 44, 28, 0.12);
+}
+.roast-chip {
+  border-radius: 2px;
+  padding: 4px 9px;
+}
+.carousel-arrow {
+  background: rgba(255, 255, 255, 0.35);
+}
+.products-group-header--catalog {
+  border-bottom-color: rgba(65, 44, 28, 0.19);
+  padding-bottom: 19px;
+}
+.filter-button {
+  background: rgba(255, 255, 255, 0.32);
+}
+.products-grid {
+  gap: clamp(13px, 2.2vw, 25px);
+}
+.bean-card--catalog .bean-card-info {
+  padding: 17px 16px 19px;
+}
+.bean-card--catalog .bean-name {
+  font-size: 1.24rem;
+}
+.bean-card--catalog .bean-photo-callout {
+  font-size: clamp(15px, 1.15vw, 17px);
+  padding: 7px 9px;
+}
+
+/* Shop & Today's: 大きな写真、カードは無理な光沢を消す */
+.shop-wrap {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  padding: clamp(34px, 5vw, 70px) 0;
+  gap: clamp(32px, 7vw, 105px);
+}
+.shop-copy {
+  align-content: center;
+}
+.shop-copy p:not(.section-label) {
+  max-width: 420px;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 2.3;
+}
+.today-card {
+  background: #faf7f1;
+  border-radius: 3px;
+  box-shadow: none;
+  border: 1px solid var(--color-line);
+  padding: clamp(28px, 4vw, 58px);
+}
+.daily-menu .daily-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 3.7vw, 3.4rem);
+}
+.shop-status {
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 500;
+}
+
+/* Access: サンプル店舗と実在する地図を混同しない */
+.access-grid {
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 7vw, 92px);
+  align-items: center;
+}
+.address-block {
+  padding: 28px 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  border-radius: 0;
+  gap: 9px;
+}
+.address-block > p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  color: var(--color-text-soft);
+}
+.address-block .shop-name {
+  font-size: 1.06rem;
+  color: var(--color-text);
+  letter-spacing: 0.16em;
+}
+.address-block .access-notice {
+  margin-top: 8px;
+  font-size: clamp(15px, 1.15vw, 17px);
+}
+.access-poster {
+  min-height: 375px;
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(167, 121, 75, 0.24),
+      transparent 35%
+    ),
+    #251b16;
+  color: #efe4d3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(27px, 4vw, 54px);
+  position: relative;
+  overflow: hidden;
+}
+.access-poster::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(233, 205, 169, 0.25);
+  pointer-events: none;
+}
+.access-poster-kicker {
+  font:
+    500 clamp(15px, 1.15vw, 17px) 'Cormorant Garamond',
+    serif;
+  letter-spacing: 0.28em;
+  z-index: 1;
+}
+.access-poster-mark {
+  position: absolute;
+  right: 12%;
+  top: 42%;
+  transform: translateY(-50%);
+  font:
+    400 clamp(9rem, 23vw, 20rem)/1 'Cormorant Garamond',
+    serif;
+  color: rgba(224, 183, 131, 0.11);
+}
+.access-poster-line {
+  font:
+    400 clamp(2.5rem, 4vw, 4.5rem)/1.02 'Cormorant Garamond',
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  z-index: 1;
+}
+.access-poster-footer {
+  z-index: 1;
+  font:
+    500 clamp(15px, 1.15vw, 17px) 'Cormorant Garamond',
+    serif;
+  letter-spacing: 0.18em;
+  opacity: 0.7;
+}
+.site-footer {
+  background: #1e1714;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 44px;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.17em;
+}
+
+/* Accessibility / responsive refinements */
+html:not(.js-enabled) .reveal {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .bean-card:hover {
+    box-shadow: 0 16px 36px rgba(30, 18, 10, 0.12);
+    transform: translateY(-3px);
+  }
+  .g-nav a:hover {
+    color: #e7c9a2;
+  }
+}
+@media (max-width: 860px) {
+  .hero-visual {
+    height: min(75svh, 670px);
+    min-height: 500px;
+  }
+  .hero-media > :is(img, video) {
+    height: 100%;
+  }
+  .hero-copy {
+    max-width: none;
+  }
+  .concept-grid,
+  .today-grid,
+  .access-grid,
+  .shop-wrap {
+    grid-template-columns: 1fr;
+  }
+  .shop-copy p:not(.section-label) {
+    max-width: none;
+  }
+  .shop-wrap {
+    padding: 34px 0;
+  }
+  .g-nav {
+    background: rgba(26, 20, 17, 0.985);
+  }
+  .access-poster {
+    min-height: 325px;
+  }
+}
+@media (max-width: 600px) {
+  .header-inner {
+    min-height: 68px;
+  }
+  .brand {
+    letter-spacing: 0.15em;
+    font-size: clamp(15px, 1.15vw, 17px);
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .hero {
+    padding-bottom: 86px;
+  }
+  .hero-visual {
+    min-height: 540px;
+    height: 76svh;
+    max-height: 720px;
+  }
+  .hero-visual::after {
+    background:
+      linear-gradient(90deg, rgba(15, 10, 7, 0.8), rgba(15, 10, 7, 0.21)),
+      linear-gradient(0deg, rgba(15, 10, 7, 0.34), transparent 47%);
+  }
+  .hero-copy {
+    padding-bottom: 50px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 9vw, 3.45rem);
+    line-height: 1.48;
+  }
+  .hero-copy .lead {
+    font-size: clamp(17px, 1.3vw, 19px);
+  }
+  h2:not(.dialog-content h2) {
+    font-size: clamp(1.88rem, 7vw, 2.5rem);
+  }
+  .concept-image img,
+  .today-image img,
+  .shop-visual img {
+    min-height: 0;
+    aspect-ratio: 4/3;
+  }
+  .products-section {
+    padding-top: 76px;
+    padding-bottom: 98px;
+  }
+  .products-group-header h3 {
+    font-size: clamp(2.25rem, 9vw, 3.1rem);
+  }
+  .featured-track {
+    gap: 14px;
+  }
+  .bean-card--featured {
+    flex-basis: 83%;
+  }
+  .bean-card--catalog .bean-card-info {
+    padding: 14px 11px 15px;
+  }
+  .bean-card--catalog .bean-name {
+    font-size: 1.1rem;
+  }
+  .bean-card--catalog .bean-photo-callout {
+    font-size: clamp(15px, 1.15vw, 17px);
+    padding: 6px;
+    right: 5px;
+    bottom: 5px;
+  }
+  .bean-card--catalog .bean-photo-callout span {
+    margin-left: 3px;
+  }
+  .shop-wrap {
+    border-top: 0;
+    padding: 0 0 28px;
+  }
+  .today-card {
+    text-align: center;
+  }
+  .access-poster {
+    min-height: 270px;
+  }
+  .access-poster-line {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-copy,
+  .hero-copy .line {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  :is(.bean-card, .bean-photo-button img, .g-nav a) {
+    transition: none !important;
+  }
+}
+
+/* Product photography: vertical editorial packaging / keep the bag visible */
+.bean-photo-button img {
+  object-fit: cover;
+  object-position: center center;
+}
+.dialog-visual img {
+  object-fit: contain;
+  background: #d9c8b5;
+}
+@media (min-width: 821px) {
+  .dialog-visual img {
+    object-fit: cover;
+    object-position: center center;
+  }
+}
+@media (max-width: 420px) {
+  .dialog-visual img {
+    height: min(64vw, 275px);
+  }
+}
+
+/* TODAY'S: 商品データと連動する「詳細を見る」への導線 */
+.daily-detail-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 10px 0 8px;
+  color: var(--color-accent);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  font:
+    600 clamp(16px, 1.2vw, 18px) 'Noto Sans JP',
+    sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.daily-detail-link:hover {
+  color: var(--color-text);
+}
+.daily-detail-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
